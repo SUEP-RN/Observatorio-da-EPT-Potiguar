@@ -93,9 +93,9 @@ window.Site = (function () {
     topo.innerHTML =
       '<div class="conteiner">' +
         '<a class="marca" href="' + inicio + '" aria-label="' + nome + ', página inicial">' +
-          '<img src="' + raiz("img/logo-governo-rn.png") + '" alt="Governo do Rio Grande do Norte">' +
-          '<span class="divisor" aria-hidden="true"></span>' +
           '<img src="' + raiz("img/logo-suep.png") + '" alt="SUEP">' +
+          '<span class="divisor" aria-hidden="true"></span>' +
+          '<img src="' + raiz("img/logo-governo-rn.png") + '" alt="Governo do Rio Grande do Norte">' +
           '<span class="marca-nome">' + nome + "<small>" + sub + "</small></span>" +
         "</a>" +
         '<button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menu">' +
@@ -353,7 +353,7 @@ window.Site = (function () {
     grade.id = "contato";
 
     var c1 = el("div");
-    c1.innerHTML = '<span class="rodape-logos"><img src="' + raiz("img/logo-governo-rn.png") + '" alt="Governo do Rio Grande do Norte"><i aria-hidden="true"></i><img src="' + raiz("img/logo-suep.png") + '" alt="SUEP"></span>';
+    c1.innerHTML = '<span class="rodape-logos"><img src="' + raiz("img/logo-suep.png") + '" alt="SUEP"><i aria-hidden="true"></i><img src="' + raiz("img/logo-governo-rn.png") + '" alt="Governo do Rio Grande do Norte"></span>';
     c1.appendChild(el("p", null, SITE === "paineis"
       ? "Painéis de dados da Rede Estadual de Educação Profissional e Tecnológica do Rio Grande do Norte."
       : "Educação Profissional e Tecnológica na rede pública estadual do Rio Grande do Norte."));
