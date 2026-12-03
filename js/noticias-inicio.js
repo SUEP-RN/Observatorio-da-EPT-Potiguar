@@ -1,4 +1,5 @@
-/* Página inicial: mostra 3 notícias de js/noticias.js. Primeiro as fixadas, depois as mais recentes.
+/* Página inicial: carrossel com as notícias de js/noticias.js (até 9). Primeiro as fixadas, depois as mais recentes.
+   Mostra 3 por vez; as setas são do carrossel do site (js/animacoes.js, [data-carrossel]).
    Cada cartão leva à notícia aberta na página de Notícias (noticias.html#id). */
 (function () {
   var alvo = document.getElementById("inicio-noticias");
@@ -7,7 +8,7 @@
   var recentes = function (a, b) { return a.data < b.data ? 1 : a.data > b.data ? -1 : 0; };
   var fixadas = todas.filter(function (n) { return n.fixada; }).sort(recentes);
   var outras = todas.filter(function (n) { return !n.fixada; }).sort(recentes);
-  var escolhidas = fixadas.concat(outras).slice(0, 3);
+  var escolhidas = fixadas.concat(outras).slice(0, 9);
 
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
   escolhidas.forEach(function (n) {

@@ -26,35 +26,30 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Rubik:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/estilo.css?v=20261203c">
+  <link rel="stylesheet" href="css/estilo.css?v=20261203e">
 </head>
 <body>
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
   <div id="topo"></div>
 
   <main id="conteudo">
-    <!-- Abertura: azul da revista, caixa de título índigo, colagem de fotos e ondas de cor -->
-    <section class="abertura">
+    <!-- Abertura no formato compacto das páginas internas (faixa curta, caixa do título e foto descendo sobre o conteúdo) -->
+    <section class="sobre-abertura capa-inicio" style="--fundo: #3771ae; --bolha: var(--amarelo)">
       <span class="bolha-coral" aria-hidden="true"></span>
       <div class="conteiner">
-        <div class="abertura-texto">
-          <h1 class="etiqueta"><span class="trecho">Rede Estadual</span> <span class="trecho">de EPT</span> <em><span class="trecho">do Rio Grande</span> <span class="trecho">do Norte</span></em></h1>
-          <p>Cursos Técnicos Integrados ao ensino médio em escolas, CEEPs e IERNs de todo o estado, formando para o trabalho, a ciência e a vida.</p>
+        <div>
+          <h1 class="etiqueta media">Rede Estadual de EPT <em>do Rio Grande do Norte</em></h1>
+          <p>Cursos técnicos gratuitos em escolas, CEEPs e IERNs de todo o estado, formando para o trabalho, a ciência e a vida.</p>
           <div class="acoes">
-            <a class="botao amarelo" href="ept.html">Conheça a EPT no RN</a>
-            <a class="botao contorno" href="onde-estudar.html">Encontre sua escola</a>
+            <a class="botao amarelo" href="onde-estudar.html">Encontre sua escola</a>
+            <a class="botao contorno" href="ept.html">Conheça a EPT no RN</a>
           </div>
         </div>
-        <div class="colagem" aria-hidden="true">
-          <span class="contorno"></span>
-          <img class="foto-grande" src="img/fotos/informatica-manutencao.jpg" alt="">
-          <img class="foto-pequena" src="img/fotos/edificacoes-dupla.jpg" alt="">
-          <img class="rn" src="img/ilustracao-rn-transparente.png" alt="">
+        <div class="sobre-foto">
+          <span class="contorno" aria-hidden="true"></span>
+          <img src="img/fotos/informatica-manutencao.jpg" alt="Estudante montando um computador em aula prática de manutenção de informática">
         </div>
       </div>
-      <span class="engrenagem" aria-hidden="true">
-        <svg viewBox="0 0 100 100"><g fill="currentColor"><circle cx="50" cy="50" r="30"/><rect x="44" y="6" width="12" height="20" rx="3"/><rect x="44" y="74" width="12" height="20" rx="3"/><rect x="6" y="44" width="20" height="12" rx="3"/><rect x="74" y="44" width="20" height="12" rx="3"/><rect x="44" y="6" width="12" height="20" rx="3" transform="rotate(45 50 50)"/><rect x="44" y="74" width="12" height="20" rx="3" transform="rotate(45 50 50)"/><rect x="6" y="44" width="20" height="12" rx="3" transform="rotate(45 50 50)"/><rect x="74" y="44" width="20" height="12" rx="3" transform="rotate(45 50 50)"/></g><circle cx="50" cy="50" r="15" fill="#222b63"/><circle cx="50" cy="50" r="8" fill="currentColor"/></svg>
-      </span>
       <div class="ondas" aria-hidden="true">
         <svg viewBox="0 0 1440 130" preserveAspectRatio="none">
           <path d="M0 60 C 220 10, 420 120, 700 70 S 1160 0, 1440 50 V130 H0 Z" fill="#e9584f"/>
@@ -98,11 +93,15 @@
         <div class="formas-faixa">
           <h3 id="titulo-formas">As quatro formas de oferta</h3>
           <ul aria-labelledby="titulo-formas">
-            <li><b>Integrado ao ensino médio</b><span class="formas-publico">Para quem concluiu o 9º ano</span><span>Ensino médio e técnico juntos, na mesma escola, com uma matrícula, em 3 anos.</span><a href="onde-estudar.html#forma=integrado">Ver onde tem</a></li>
-            <li><b>EJATEC</b><span class="formas-publico">Para jovens e adultos que não concluíram o ensino médio</span><span>Educação de Jovens e Adultos integrada ao curso técnico, em módulos.</span><a href="onde-estudar.html#forma=ejatec">Ver onde tem</a></li>
-            <li><b>Concomitante</b><span class="formas-publico">Para quem está cursando o ensino médio</span><span>Técnico em outro turno, na mesma escola ou em outra, com matrícula separada.</span><a href="onde-estudar.html#forma=concomitante">Ver onde tem</a></li>
-            <li><b>Subsequente</b><span class="formas-publico">Para quem já concluiu o ensino médio</span><span>Somente o curso técnico, organizado em períodos.</span><a href="onde-estudar.html#forma=subsequente">Ver onde tem</a></li>
+            <li><b>Integrado ao ensino médio</b><span class="formas-publico">Para quem concluiu o 9º ano</span><span>Ensino médio e técnico juntos, na mesma escola, com uma matrícula, em 3 anos.</span></li>
+            <li><b>EJATEC</b><span class="formas-publico">Para jovens e adultos que não concluíram o ensino médio</span><span>Educação de Jovens e Adultos integrada ao curso técnico, em módulos.</span></li>
+            <li><b>Concomitante</b><span class="formas-publico">Para quem está cursando o ensino médio</span><span>Técnico em outro turno, na mesma escola ou em outra, com matrícula separada.</span></li>
+            <li><b>Subsequente</b><span class="formas-publico">Para quem já concluiu o ensino médio</span><span>Somente o curso técnico, organizado em períodos.</span></li>
           </ul>
+          <div class="formas-acao">
+            <p>Já sabe qual forma combina com você? Veja as escolas que oferecem cada uma, perto da sua cidade.</p>
+            <a class="botao amarelo" href="onde-estudar.html">Encontre sua escola</a>
+          </div>
         </div>
       </div>
     </section>
@@ -117,7 +116,14 @@
           </div>
           <a class="botao contorno-indigo" href="noticias.html">Ver todas as notícias</a>
         </div>
-        <div class="noticias-grade" id="inicio-noticias"></div>
+        <div class="carrossel carrossel-noticias" data-carrossel role="region" aria-roledescription="carrossel" aria-labelledby="titulo-noticias-inicio">
+          <div class="carrossel-trilho" id="inicio-noticias" tabindex="0"></div>
+          <div class="carrossel-controles">
+            <button class="carrossel-seta" type="button" data-dir="-1" aria-label="Notícias anteriores"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+            <span class="carrossel-conta" aria-live="polite"></span>
+            <button class="carrossel-seta" type="button" data-dir="1" aria-label="Próximas notícias"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -223,7 +229,7 @@
   <script src="js/contato.js?v=20261111c"></script>
   <script src="js/site.js?v=20261203"></script>
   <script src="js/noticias.js?v=7"></script>
-  <script src="js/noticias-inicio.js?v=1"></script>
+  <script src="js/noticias-inicio.js?v=2"></script>
   <script src="js/animacoes.js?v=15"></script>
   <script>Site.iniciar("inicio");</script>
 </body>
