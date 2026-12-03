@@ -7,13 +7,13 @@
   --indigo-fundo: #1a2150;
   --azul: #4f79bb;
   --azul-escuro: #3f66a6;
-  --coral: #e9584f;
-  --vermelho: #d9474a;
+  --coral: #f23d33;
+  --vermelho: #d22a24;
   --amarelo: #fac133;
   --amarelo-claro: #fdd877;
   --lima: #a9c92b;
   --lima-claro: #afcf62;
-  --ceu: #62b1e2;
+  --ceu: #1fa7ec;
   --papel: #fbfaf6;
   --branco: #ffffff;
   --cinza-claro: #eceae4;
@@ -1491,3 +1491,26 @@ html.leitor-aberto { overflow: hidden; }
   .sobre-abertura.capa-inicio .engrenagens.na-capa { right: auto; left: -14px; top: auto; bottom: -30px; width: 90px; }
   .sobre-abertura.capa-inicio .ondas { height: 60px; }
 }
+
+/* Menos espaço vazio entre as seções (pedido de 03/12/2026): cerca de 30% a menos */
+.secao { padding: 56px 0; }
+.oque-ept { padding: 48px 0 56px; }
+.numeros { padding: 48px 0 64px; }
+.acontece { padding: 60px 0 64px; }
+.mulheres-mil { padding: 56px 0 64px; }
+.chamada-paineis { padding: 56px 0; }
+.pesquisa { padding: 52px 0; }
+.promo-programas { padding-top: 48px; }
+.detalhes { padding-bottom: 56px; }
+.sobre-abertura:not(.onde-abertura) + section { padding-top: 96px; }
+@media (max-width: 800px) {
+  .secao { padding: 44px 0; }
+  .sobre-abertura:not(.onde-abertura) + section { padding-top: 84px; }
+}
+
+/* Passo a passo da inicial na ordem azul, verde, amarelo, vermelho (cores do mapa do RN) */
+.linha-passos > li:nth-child(1) { --cor: var(--ceu); }
+.linha-passos > li:nth-child(2) { --cor: var(--lima); }
+.linha-passos > li:nth-child(3) { --cor: var(--amarelo); }
+.linha-passos::before { background: linear-gradient(90deg, var(--ceu), var(--lima), var(--amarelo), var(--coral)); }
+@media (max-width: 1000px) { .linha-passos::before { background: linear-gradient(180deg, var(--ceu), var(--lima), var(--amarelo), var(--coral)); } }
