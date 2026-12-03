@@ -303,7 +303,7 @@ h1, h2, h3 { font-family: var(--titulo); line-height: 1.12; margin: 0; }
 .acontece .bolha-lima { position: absolute; right: -120px; bottom: -140px; width: 360px; height: 360px; border-radius: 50% 50% 46% 54% / 56% 44% 56% 44%; background: var(--lima); opacity: .9; }
 
 /* ---------------------------------------------------------------- vozes da rede */
-.vozes { background: var(--lima-claro); padding: 84px 0; }
+.vozes { background: var(--lima-claro); padding: 52px 0 40px; }
 .vozes-grade { display: grid; grid-template-columns: repeat(2, 1fr); gap: 36px; }
 .voz { position: relative; background: var(--branco); border-radius: 0 0 26px 26px; padding: 64px 32px 32px; margin: 18px 0 0 18px; }
 .voz::before { content: ""; position: absolute; left: -18px; top: -18px; right: 16px; bottom: 26px; border: var(--linha) solid var(--indigo); border-right: 0; border-bottom-left-radius: 26px; border-top-left-radius: 26px; pointer-events: none; }
@@ -1452,14 +1452,14 @@ html.leitor-aberto { overflow: hidden; }
 .noticia-link:hover h3, .noticia-link:focus-visible h3 { text-decoration: underline; text-decoration-color: var(--amarelo); text-decoration-thickness: 3px; text-underline-offset: 4px; }
 .noticia.fixada { box-shadow: 0 0 0 3px var(--coral), var(--sombra); }
 /* carrossel de depoimentos na página inicial: usa o mesmo carrossel das fotos, com o cartão de "Vozes da rede" */
-.carrossel-vozes .carrossel-trilho { grid-auto-columns: calc((100% - 48px) / 3); gap: 24px; padding: 18px 2px 6px 18px; scroll-padding-left: 18px; }
+.carrossel-vozes .carrossel-trilho { grid-auto-columns: calc((100% - 48px) / 3); gap: 24px; padding: 18px 2px 2px 18px; scroll-padding-left: 18px; }
 .carrossel-vozes .carrossel-trilho figure.voz { overflow: visible; background: var(--branco); border-radius: 0 0 26px 26px; margin: 0; padding: 60px 24px 46px; display: flex; flex-direction: column; }
 .carrossel-vozes .voz::before { left: -18px; top: -18px; }
 .carrossel-vozes .voz blockquote { font-size: 1.0313rem; line-height: 1.55; }
 .carrossel-vozes .voz figcaption { position: static; padding: 0; background: none; margin-top: auto; padding-top: 16px; font: 400 0.875rem/1.45 var(--texto); color: var(--suave); }
 .carrossel-vozes .carrossel-seta:disabled { background: rgba(255,255,255,.55); color: #8a9a52; }
 .carrossel-vozes .carrossel-conta { color: var(--indigo); }
-.vozes-mais { text-align: center; margin: 18px 0 0; }
+.vozes-mais { text-align: center; margin: 10px 0 0; }
 @media (max-width: 1000px) { .carrossel-vozes .carrossel-trilho { grid-auto-columns: calc((100% - 24px) / 2); } }
 @media (max-width: 640px) { .carrossel-vozes .carrossel-trilho { grid-auto-columns: 88%; gap: 16px; } .carrossel-vozes .carrossel-trilho figure.voz { padding: 56px 20px 44px; } }
 /* um botão só, no fim do quadro das formas de oferta (página inicial) */
@@ -1476,3 +1476,18 @@ html.leitor-aberto { overflow: hidden; }
 .carrossel-noticias .carrossel-controles { margin-top: 4px; }
 @media (max-width: 1000px) { .carrossel-noticias .carrossel-trilho { grid-auto-columns: calc((100% - 24px) / 2); } }
 @media (max-width: 640px) { .carrossel-noticias .carrossel-trilho { grid-auto-columns: 86%; gap: 14px; } }
+
+/* Capa da inicial: ilustração colorida (colinas do RN) em destaque sobre a foto, e botões afastados do texto */
+.capa-inicio .acoes { margin-top: 26px; }
+.sobre-abertura.capa-inicio .sobre-foto img.rn { position: absolute; left: -12%; bottom: -12%; width: 60%; aspect-ratio: auto; border-radius: 0; z-index: 2; box-shadow: none;
+  filter: drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(0 10px 18px rgba(10, 14, 40, .35)); }
+@media (max-width: 800px) {
+  .sobre-abertura.capa-inicio .sobre-foto img.rn { position: absolute; left: auto; right: -8px; top: -22px; bottom: auto; width: 46%; aspect-ratio: auto; }
+}
+/* Capa da inicial: engrenagens no alto, à direita da foto; ondas maiores (verde, amarelo, vermelho) */
+.sobre-abertura.capa-inicio .engrenagens.na-capa { left: auto; right: -44px; top: -34px; bottom: auto; width: 108px; }
+.sobre-abertura.capa-inicio .ondas { height: 84px; }
+@media (max-width: 800px) {
+  .sobre-abertura.capa-inicio .engrenagens.na-capa { right: auto; left: -14px; top: auto; bottom: -30px; width: 90px; }
+  .sobre-abertura.capa-inicio .ondas { height: 60px; }
+}

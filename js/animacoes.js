@@ -248,12 +248,22 @@
       function atualizar() {
         var ultimo = Math.min(itens.length, atual + porTela());
         if (conta) conta.textContent = (porTela() > 1 ? (atual + 1) + "–" + ultimo : ultimo) + " de " + itens.length;
-        setas[0].disabled = atual <= 0;
-        setas[1].disabled = atual + porTela() >= itens.length;
+        // dá a volta: no fim, "próximo" leva ao começo; no começo, "anterior" leva ao fim
+        var cabe = itens.length <= porTela();
+        setas[0].disabled = cabe; setas[1].disabled = cabe;
       }
+      // posição pela rolagem de verdade (o fim do trilho pode ficar antes do último cartão, por causa das margens)
+      function noFim() { return trilho.scrollLeft + trilho.clientWidth >= trilho.scrollWidth - 6; }
+      function noComeco() { return trilho.scrollLeft <= 6; }
+      var andando = false, fimAndando;
       function ir(i) {
-        atual = Math.max(0, Math.min(i, itens.length - porTela()));
-        var alvo = itens[atual].offsetLeft - itens[0].offsetLeft;
+        var ultimoInicio = Math.max(0, itens.length - porTela()), fim = Math.max(0, trilho.scrollWidth - trilho.clientWidth);
+        if (i > atual && (atual >= ultimoInicio || noFim())) i = 0;                 // no fim, "próximo" volta ao começo
+        else if (i < atual && (atual <= 0 || noComeco())) i = ultimoInicio;        // no começo, "anterior" vai ao fim
+        atual = Math.max(0, Math.min(i, ultimoInicio));
+        // enquanto a rolagem feita pelas setas acontece, a contagem não é recalculada pela posição
+        andando = true; clearTimeout(fimAndando); fimAndando = setTimeout(function () { andando = false; }, 800);
+        var alvo = Math.min(fim, itens[atual].offsetLeft - itens[0].offsetLeft);
         trilho.scrollTo({ left: alvo, behavior: calmo ? "auto" : "smooth" });
         // se o navegador não fizer a rolagem suave, vai direto
         clearTimeout(c._garante); c._garante = setTimeout(function () { if (Math.abs(trilho.scrollLeft - alvo) > 4) trilho.scrollLeft = alvo; }, 550);
@@ -264,7 +274,9 @@
         if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); ir(atual + (e.key === "ArrowRight" ? 1 : -1) * porTela()); }
       });
       // quando a pessoa arrasta com o dedo, a contagem acompanha
-      var t; trilho.addEventListener("scroll", function () { clearTimeout(t); t = setTimeout(function () { atual = Math.round(trilho.scrollLeft / (passo() || 1)); atualizar(); }, 120); });
+      var t; trilho.addEventListener("scroll", function () { clearTimeout(t); t = setTimeout(function () {
+        if (andando) return;
+        atual = noFim() ? Math.max(0, itens.length - porTela()) : Math.round(trilho.scrollLeft / (passo() || 1)); atualizar(); }, 120); });
       window.addEventListener("resize", atualizar);
       atualizar();
     });
