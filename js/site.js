@@ -53,6 +53,7 @@ window.Site = (function () {
       // poucos itens no topo; as páginas ficam agrupadas pelo que a pessoa procura
       itens = [
         ["index.html", "Início", "inicio"],
+        ["noticias.html", "Notícias", "noticias"],
         { grupo: "Quem somos", itens: [
           ["ept.html", "A EPT no RN", "ept", "Governança, unidades, cursos e história"],
           ["sobre.html", "A SUEP", "sobre", "O setor, o que faz e a equipe"]

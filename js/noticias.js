@@ -1,0 +1,208 @@
+/* Notícias da SUEP (página noticias.html). Cada notícia é lida no próprio site (noticias.html#id).
+   Para publicar uma notícia nova, copie um bloco { ... } e cole no topo da lista. Campos:
+   - id: nome curto, só letras minúsculas e hífens (vira o endereço noticias.html#id)
+   - data: "AAAA-MM-DD" quando se sabe o dia; "AAAA-MM" quando não. Serve para ordenar.
+   - quando: a data como aparece ("12 de março de 2026", "Junho de 2026")
+   - fixada: true deixa a notícia sempre em destaque no topo (use em uma só)
+   - tema: Eventos, Avisos, Programas, Rede, Escolas...
+   - titulo, resumo: o texto do cartão (resumo com 1 ou 2 frases)
+   - texto: os parágrafos da notícia completa. Linhas que começam com "• " viram lista.
+   - imagem, alt: foto em img/noticias/ ou img/fotos/ e a descrição dela
+   - links: atalhos dentro da notícia, como [{ texto: "Ler o edital (PDF)", url: "..." }] (opcional)
+   - fonte: de onde vieram as informações; fonteUrl: link da fonte (opcional)
+   Nunca publicar número sem fonte. Nomes de estudantes: só com autorização (muitos são menores).
+   Foto de jornal só com autorização: use as fotos da rede. */
+window.NOTICIAS = [
+  {
+    id: "selecao-professores-ept-2026",
+    fixada: true,
+    data: "2026-11-25",
+    quando: "25 de novembro de 2026",
+    tema: "Avisos",
+    titulo: "Seleção de professores para a educação profissional: inscrições até 9 de dezembro",
+    resumo: "A SEEC-RN abriu o Edital nº 03/2026, que forma cadastro de reserva de professores temporários para 20 cursos técnicos, nas 16 DIRECs. A seleção é por títulos e experiência, sem prova.",
+    texto: [
+      "A Secretaria de Estado da Educação (SEEC-RN) publicou no Diário Oficial do Estado de 25 de novembro de 2026 o Edital nº 03/2026, do processo seletivo simplificado para formar cadastro de reserva de professores da educação profissional. Os aprovados poderão ser contratados por tempo determinado, conforme a necessidade da rede estadual.",
+      "A seleção abrange 20 cursos técnicos de nível médio, distribuídos pelas 16 Diretorias Regionais de Educação (DIRECs). A remuneração é de R$ 5.387,16, para 30 horas semanais.",
+      "Como participar:",
+      "• Inscrições de 26 de novembro a 9 de dezembro de 2026, somente pela internet, no SIGEduc (sigeduc.rn.gov.br).",
+      "• Taxa de inscrição de R$ 30. O pedido de isenção pôde ser feito em 26 e 27 de novembro.",
+      "• A seleção é feita só pela análise de títulos e da experiência docente, sem prova.",
+      "• 10% das vagas são reservadas para pessoas com deficiência.",
+      "Datas seguintes: o resultado preliminar sai em 22 de dezembro, e o resultado final, com a homologação, em 29 de dezembro de 2026. Os contratos podem durar até 24 meses, prorrogáveis por igual período, e a seleção vale por um ano a partir da homologação.",
+      "Leia o edital completo antes de se inscrever: ele traz os requisitos de cada curso e a tabela de pontuação."
+    ],
+    imagem: "img/fotos/laboratorio-informatica.jpg",
+    alt: "Professor dando aula para uma turma no laboratório de informática",
+    links: [
+      { texto: "Ler o edital (PDF)", url: "https://www.educacao.rn.gov.br/wp-json/nextcloud/v1/download?filePath=SEEC-GOVRN%2FDocumentos%2FEditais%2Fedital003-2026-PSS-Educa%C3%A7%C3%A3o%20Profissional.pdf" },
+      { texto: "Fazer a inscrição no SIGEduc", url: "https://sigeduc.rn.gov.br/sigeduc/public/concurso/inscricao/form_lista.jsf" }
+    ],
+    fonte: "Edital nº 03/2026 – SEEC/RN, publicado no Diário Oficial do Estado de 25/11/2026."
+  },
+  {
+    id: "mostra-iern-natal-2026",
+    data: "2026-12-01",
+    quando: "Dezembro de 2026",
+    tema: "Eventos",
+    titulo: "IERN Natal abre sua Mostra Científica e Acadêmica com minicurso sobre hidrogênio verde",
+    resumo: "No primeiro dia da mostra, os estudantes participaram do minicurso “Tratamento Eletroquímico Avançado e Hidrogênio Verde”, ministrado no laboratório do instituto.",
+    texto: [
+      "O IERN Natal começou a sua Mostra Científica e Acadêmica com um minicurso no laboratório do instituto: “Tratamento Eletroquímico Avançado e Hidrogênio Verde”.",
+      "O minicurso foi ministrado pelo professor Dr. Júlio César Oliveira da Silva, assessor pedagógico da SUEP. Os estudantes acompanharam a aula em volta das bancadas do laboratório, entre os pôsteres dos projetos de pesquisa produzidos no próprio instituto.",
+      "O hidrogênio verde e o tratamento de efluentes por processos eletroquímicos estão entre os temas da química ligados à transição energética, área que também aparece em projetos dos estudantes da rede estadual."
+    ],
+    imagem: "img/noticias/mostra-iern-natal-2026-minicurso.jpg",
+    alt: "Professor de jaleco explica a estudantes do IERN Natal, em volta de uma bancada de laboratório, com pôsteres de pesquisa nas paredes",
+    fonte: "Instagram da SUEP (@suepseecrn).",
+    fonteUrl: "https://www.instagram.com/suepseecrn/"
+  },
+  {
+    id: "fect-pb-2026",
+    data: "2026-11-30",
+    quando: "30 de novembro e 1º de dezembro de 2026",
+    tema: "Eventos",
+    titulo: "Rede estadual do RN leva quatro projetos à Feira de Cursos Técnicos da Paraíba",
+    resumo: "O IERN Natal e a Escola Estadual Professora Josefa Sampaio Marinho, de Pedro Avelino, representaram o RN na FECT PB 2026, em Campina Grande.",
+    texto: [
+      "A Feira Estadual de Cursos Técnicos da Paraíba (FECT PB 2026) aconteceu em 30 de novembro e 1º de dezembro de 2026, no Centro de Convenções de Campina Grande. O tema desta edição foi “Profissões do futuro: criando soluções para 2035”, e o evento reuniu projetos e experiências da educação profissional e tecnológica.",
+      "A rede estadual do RN foi convidada e levou uma comitiva do IERN Natal e da Escola Estadual Professora Josefa Sampaio Marinho, de Pedro Avelino, acompanhada pelas assessoras pedagógicas da SUEP Camila Duarte e Karla Pinheiro. Foram apresentados quatro projetos:",
+      "• Produção de hidrogênio por eletrólise da água: construção e avaliação de um sistema experimental de baixo custo (IERN Natal, orientação do professor Helton Alves).",
+      "• Produção, captura e quantificação de CO₂: investigação experimental no contexto da descarbonização (IERN Natal, orientação do professor Helton Alves).",
+      "• Eletrocoagulação e colorimetria digital: uma abordagem sustentável para o tratamento de soluções de corantes têxteis (IERN Natal, orientação da professora Sheila Pricila Marques Cabral de Souza).",
+      "• Perneira sustentável: desenvolvimento de um EPI biodegradável utilizando fécula de mandioca (EE Professora Josefa Sampaio Marinho, Pedro Avelino, orientação do professor José Elenildo de Lima Junior).",
+      "Os projetos trabalham investigação científica e experimentação tecnológica, com ênfase na sustentabilidade ambiental e na inovação, e levaram para fora do estado as experiências desenvolvidas na educação profissional da rede estadual do Rio Grande do Norte."
+    ],
+    imagem: "img/noticias/fect-pb-2026-equipe-rn.jpg",
+    alt: "Estudantes e professores da rede estadual do RN, de camiseta roxa da feira, no estande com a bandeira do Rio Grande do Norte e os equipamentos dos projetos",
+    fonte: "Instagram da SUEP (@suepseecrn).",
+    fonteUrl: "https://www.instagram.com/suepseecrn/"
+  },
+  {
+    id: "fect-pb-2026-palestra",
+    data: "2026-11-30",
+    quando: "Novembro de 2026",
+    tema: "Eventos",
+    titulo: "SUEP apresenta a experiência da educação profissional do RN na FECT PB",
+    resumo: "A assessora pedagógica Camila Alves Duarte apresentou “Gestão que transforma: a experiência do Rio Grande do Norte”, com os números da rede estadual.",
+    texto: [
+      "Na programação da FECT PB 2026, em Campina Grande, a assessora pedagógica da SUEP Camila Alves Duarte apresentou a palestra “Educação Profissional da Rede Estadual do RN — Gestão que transforma: a experiência do Rio Grande do Norte”.",
+      "A apresentação mostrou o tamanho atual da educação profissional na rede estadual:",
+      "• cerca de 24 mil matrículas em cursos técnicos, segundo o SIGEduc (maio de 2026);",
+      "• 145 escolas com oferta de EPT, em 80 municípios;",
+      "• 18 cursos técnicos ofertados;",
+      "• cerca de 11 mil matrículas na 1ª série.",
+      "A apresentação também mostrou as quatro formas de oferta da rede (integrado ao ensino médio, EJATEC, concomitante e subsequente) e, no mapa, a expansão para o interior: só em 2025, a rede chegou a 30 novos municípios, muitos deles sem nenhuma outra oferta pública de educação profissional."
+    ],
+    imagem: "img/noticias/fect-pb-2026-palestra-suep.jpg",
+    alt: "Assessora da SUEP fala ao microfone no palco da FECT, diante do telão com o título Educação Profissional da Rede Estadual do RN",
+    links: [{ texto: "Conhecer a EPT no RN", url: "ept.html" }, { texto: "Encontre sua escola", url: "onde-estudar.html" }],
+    fonte: "Instagram da SUEP (@suepseecrn) e apresentação da SUEP na FECT PB 2026. Matrículas: SIGEduc, maio de 2026.",
+    fonteUrl: "https://www.instagram.com/suepseecrn/"
+  },
+  {
+    id: "revista-mulheres-mil-2a-edicao",
+    data: "2026-06",
+    quando: "Junho de 2026",
+    tema: "Programas",
+    titulo: "Revista Mulheres Mil RN chega à 2ª edição",
+    resumo: "A revista reúne as histórias das turmas, das alunas e das cidades que recebem o programa Mulheres Mil no estado. A edição pode ser lida em PDF.",
+    texto: [
+      "A 2ª edição da revista Mulheres Mil RN saiu em junho de 2026. A publicação da Secretaria de Educação conta as histórias das turmas, das alunas e das cidades que recebem o programa no estado.",
+      "O Mulheres Mil oferece cursos de qualificação profissional para mulheres. Na rede estadual, o programa é executado pela SEEC-RN, por meio da SUEP, desde 2024.",
+      "De 2024 a 2026, o programa teve 3.040 vagas na rede estadual, com turmas em 46 municípios.",
+      "A revista está disponível em PDF, e a página Programas da EPT mostra o mapa dos municípios e os cursos de cada turma."
+    ],
+    imagem: "img/fotos/revista-mulheres-mil-2a-edicao-capa.jpg",
+    alt: "Capa da 2ª edição da revista Mulheres Mil RN, com duas alunas segurando uma caixa de cajus",
+    links: [
+      { texto: "Ler a revista (PDF, 55 MB)", url: "docs/orientadores/revista-mulheres-mil-rn-2a-edicao-2026.pdf" },
+      { texto: "Ver o Mulheres Mil no site", url: "programas.html#titulo-revista-mm" }
+    ],
+    fonte: "Revista Mulheres Mil RN, 2ª edição (2026), SEEC-RN; vagas e municípios: tabela da SUEP."
+  },
+  {
+    id: "ceeps-manutencao-2026",
+    data: "2026-03-24",
+    quando: "24 de março de 2026",
+    tema: "Rede",
+    titulo: "R$ 13,9 milhões para a manutenção de 10 centros de educação profissional",
+    resumo: "O FNDE liberou recursos do Programa Brasil Profissionalizado para reformar 10 CEEPs da rede estadual.",
+    texto: [
+      "O Governo do RN recebeu autorização para usar R$ 13,9 milhões do Programa Brasil Profissionalizado na manutenção de 10 Centros Estaduais de Educação Profissional (CEEPs). A liberação foi concedida pelo Fundo Nacional de Desenvolvimento da Educação (FNDE) e usa recursos que restavam do convênio nº 658468/2009.",
+      "As unidades contempladas ficam em Mossoró, Natal, Parnamirim, São Gonçalo do Amarante, Ceará-Mirim, Macaíba, Extremoz, Assú e Alto do Rodrigues.",
+      "Estão previstas intervenções como:",
+      "• retelhamento e recuperação de estruturas;",
+      "• impermeabilização e pintura;",
+      "• revisão das instalações elétricas e hidrossanitárias;",
+      "• troca de esquadrias;",
+      "• melhorias de acesso, segurança e acessibilidade.",
+      "A SEEC informou que já iniciou os trâmites administrativos para as licitações e as ordens de serviço."
+    ],
+    imagem: "img/fotos/ceep-alimentos.jpg",
+    alt: "Estudantes de um CEEP em aula prática",
+    fonte: "Consed, 24/03/2026.",
+    fonteUrl: "https://www.consed.org.br/noticia/governo-do-rn-garante-r-139-milhoes-para-manutencao-de-10-centros-de-educacao-profissional"
+  },
+  {
+    id: "febrace-2026",
+    data: "2026-03-20",
+    quando: "Março de 2026",
+    tema: "Escolas",
+    titulo: "Escolas estaduais do RN levam 14 projetos à FEBRACE 2026",
+    resumo: "Estudantes de escolas estaduais, CEEPs e IERNs apresentaram projetos na 24ª Feira Brasileira de Ciências e Engenharia, em São Paulo.",
+    texto: [
+      "Catorze projetos de escolas estaduais do Rio Grande do Norte foram selecionados para a 24ª edição da Feira Brasileira de Ciências e Engenharia (FEBRACE), realizada em março de 2026 em São Paulo (SP). Os trabalhos tratam de inovação, sustentabilidade e tecnologia.",
+      "As escolas que apresentaram projetos:",
+      "• Marcelino Vieira: EE Desembargador Licurgo Nunes;",
+      "• Caicó: EE Professora Calpúrnia Caldas de Amorim;",
+      "• Mossoró: EE Professor Abel Freire Coelho (2 projetos), EE Monsenhor Raimundo Gurgel e CEEP Professor Francisco de Assis Pedrosa;",
+      "• Triunfo Potiguar: EE Desembargador Felipe Guerra;",
+      "• Severiano Melo: EE Severiano Melo;",
+      "• Apodi: EE Professor Antônio Dantas;",
+      "• Santana do Matos: EE Aristófanes Fernandes;",
+      "• Alto do Rodrigues: CEEP Professora Rodrigues Gonçalves;",
+      "• Campo Grande: IERN Edimar Vieira de Almeida (2 projetos);",
+      "• Alexandria: IERN Professor Marcos Antônio Abrantes Formiga.",
+      "A rede estadual também promove a Feira de Ciências do Semiárido Potiguar, em parceria com a UFERSA. Em 2026, a feira passou a incluir escolas das regiões de Currais Novos e Caicó."
+    ],
+    imagem: "img/fotos/estudante-eletronica.jpg",
+    alt: "Estudante sorrindo durante prática de eletrônica",
+    fonte: "Consed, 20/03/2026.",
+    fonteUrl: "https://consed.org.br/noticia/escolas-estaduais-do-rn-levam-inovacao-sustentabilidade-e-tecnologia-a-febrace-2026"
+  },
+  {
+    id: "rn-terceiro-nordeste-ept",
+    data: "2026-03-06",
+    quando: "6 de março de 2026",
+    tema: "Rede",
+    titulo: "RN é o 3º do Nordeste em ensino médio integrado à educação profissional",
+    resumo: "Segundo o Censo Escolar 2025, 28,2% das matrículas de ensino médio da rede pública do RN são articuladas à educação profissional.",
+    texto: [
+      "O Rio Grande do Norte ocupa a 3ª posição entre os estados do Nordeste na integração entre o ensino médio e a educação profissional. Segundo a primeira etapa do Censo Escolar 2025, do Inep, 28,2% das matrículas de ensino médio da rede pública do estado são articuladas à educação profissional.",
+      "O índice do RN está acima da média nacional, de 20,1%, e coloca o estado em 6º lugar no país. No Nordeste, o Piauí lidera, com 68,8%, que é também o maior índice do Brasil, seguido pela Paraíba, com 34,7%.",
+      "Em todo o país, as matrículas de ensino médio integradas à educação profissional passaram de 1,8 milhão em 2021 para 3,1 milhões em 2025, um crescimento de 68,4%."
+    ],
+    imagem: "img/fotos/mineracao-capacetes.jpg",
+    alt: "Estudantes do curso técnico em Mineração com capacetes em aula de campo",
+    links: [{ texto: "A EPT no RN em números", url: "ept.html#titulo-numeros" }],
+    fonte: "Censo Escolar 2025 (Inep), em reportagem da Tribuna do Norte de 06/03/2026.",
+    fonteUrl: "https://tribunadonorte.com.br/rio-grande-do-norte/rn-ocupa-3a-posicao-entre-estados-do-ne-com-mais-educacao-profissional/"
+  },
+  {
+    id: "professores-efetivos-2026",
+    data: "2026-01-15",
+    quando: "Janeiro de 2026",
+    tema: "Rede",
+    titulo: "194 professores efetivos chegam aos cursos técnicos de Administração e Informática",
+    resumo: "O Governo do RN convocou os primeiros professores efetivos da educação profissional aprovados no concurso público de 2024.",
+    texto: [
+      "A educação profissional da rede estadual recebeu os seus primeiros professores efetivos. Foram convocados 194 docentes aprovados no concurso público de 2024, para os cursos técnicos de Administração e Informática.",
+      "O concurso previa inicialmente 598 vagas, que foram ampliadas para 1.607, com cadastro de reserva."
+    ],
+    imagem: "img/fotos/cenep-informatica.jpg",
+    alt: "Estudantes do CENEP sorrindo diante do computador no laboratório de informática",
+    fonte: "Reportagem de O Poti, 15/01/2026.",
+    fonteUrl: "https://opoti.com.br/expansao-de-cursos-tecnicos-no-rn-recebe-reforco-de-professores-efetivos/"
+  }
+];
