@@ -1445,3 +1445,20 @@ html.leitor-aberto { overflow: hidden; }
 .leitor-corpo .fonte { margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--cinza-claro); }
 @media (max-width: 640px) { .leitor { width: 100%; max-height: 100%; height: 100%; border-radius: 0; } .leitor-caixa { border-radius: 0; min-height: 100%; } .leitor-corpo { padding: 22px 20px 32px; } }
 @media (prefers-reduced-motion: reduce) { .noticia { transition: none; } }
+/* notícias na página inicial (js/noticias-inicio.js) */
+.noticias-cabeca { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px 32px; flex-wrap: wrap; }
+.noticias-cabeca p { margin-bottom: 0; }
+.noticia-link { color: var(--tinta); text-decoration: none; }
+.noticia-link:hover h3, .noticia-link:focus-visible h3 { text-decoration: underline; text-decoration-color: var(--amarelo); text-decoration-thickness: 3px; text-underline-offset: 4px; }
+.noticia.fixada { box-shadow: 0 0 0 3px var(--coral), var(--sombra); }
+/* carrossel de depoimentos na página inicial: usa o mesmo carrossel das fotos, com o cartão de "Vozes da rede" */
+.carrossel-vozes .carrossel-trilho { grid-auto-columns: calc((100% - 48px) / 3); gap: 24px; padding: 18px 2px 6px 18px; scroll-padding-left: 18px; }
+.carrossel-vozes .carrossel-trilho figure.voz { overflow: visible; background: var(--branco); border-radius: 0 0 26px 26px; margin: 0; padding: 60px 24px 46px; display: flex; flex-direction: column; }
+.carrossel-vozes .voz::before { left: -18px; top: -18px; }
+.carrossel-vozes .voz blockquote { font-size: 1.0313rem; line-height: 1.55; }
+.carrossel-vozes .voz figcaption { position: static; padding: 0; background: none; margin-top: auto; padding-top: 16px; font: 400 0.875rem/1.45 var(--texto); color: var(--suave); }
+.carrossel-vozes .carrossel-seta:disabled { background: rgba(255,255,255,.55); color: #8a9a52; }
+.carrossel-vozes .carrossel-conta { color: var(--indigo); }
+.vozes-mais { text-align: center; margin: 18px 0 0; }
+@media (max-width: 1000px) { .carrossel-vozes .carrossel-trilho { grid-auto-columns: calc((100% - 24px) / 2); } }
+@media (max-width: 640px) { .carrossel-vozes .carrossel-trilho { grid-auto-columns: 88%; gap: 16px; } .carrossel-vozes .carrossel-trilho figure.voz { padding: 56px 20px 44px; } }

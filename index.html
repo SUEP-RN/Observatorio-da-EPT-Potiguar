@@ -26,7 +26,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Rubik:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/estilo.css?v=20261203">
+  <link rel="stylesheet" href="css/estilo.css?v=20261203c">
 </head>
 <body>
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -107,20 +107,17 @@
       </div>
     </section>
 
-    <!-- Atalhos para as abas -->
-    <section class="secao" style="padding-top: 0" aria-labelledby="titulo-explore">
+    <!-- Notícias: a fixada e as mais recentes (dados em js/noticias.js) -->
+    <section class="secao cinza" id="secao-noticias" aria-labelledby="titulo-noticias-inicio">
       <div class="conteiner">
-        <div class="secao-cabeca">
-          <h2 id="titulo-explore" class="etiqueta pequena">Conheça a EPT potiguar</h2>
+        <div class="secao-cabeca noticias-cabeca">
+          <div>
+            <h2 id="titulo-noticias-inicio" class="etiqueta pequena">Notícias da EPT</h2>
+            <p>Avisos, eventos e conquistas da educação profissional da rede estadual.</p>
+          </div>
+          <a class="botao contorno-indigo" href="noticias.html">Ver todas as notícias</a>
         </div>
-        <nav class="atalhos" aria-label="Abas do site">
-          <a class="atalho" href="ept.html"><b>A EPT no RN</b><span>Governança, institutos, centros, escolas, cursos e história.</span></a>
-          <a class="atalho" href="sobre.html"><b>A SUEP</b><span>O que o setor faz, como trabalha e quem é a equipe.</span></a>
-          <a class="atalho" href="acompanhamento.html"><b>Acompanhamento</b><span>Os dados das visitas técnicas de 2026.</span></a>
-          <a class="atalho" href="boas-praticas.html"><b>Boas práticas</b><span>Projetos premiados e experiências das escolas.</span></a>
-          <a class="atalho" href="agenda.html"><b>Agenda formativa</b><span>As seis ações do Programa de Formação Continuada.</span></a>
-<a class="atalho" href="documentos.html"><b>Documentos</b><span>Estruturas curriculares, Projetos Pedagógicos de Curso e documentos orientadores.</span></a>
-        </nav>
+        <div class="noticias-grade" id="inicio-noticias"></div>
       </div>
     </section>
 
@@ -158,22 +155,50 @@
       </div>
     </section>
 
-    <!-- Vozes da Rede -->
+    <!-- Vozes da Rede: carrossel de depoimentos (os mesmos publicados em Boas práticas) -->
     <section class="vozes" aria-labelledby="titulo-vozes">
       <div class="conteiner">
-        <h2 id="titulo-vozes" class="etiqueta pequena" style="margin-bottom: 34px">Quem passou pela EPT conta</h2>
-        <div class="vozes-grade">
-          <figure class="voz">
-            <span class="voz-titulo"><svg viewBox="0 0 54 34" aria-hidden="true"><path fill="#e9584f" d="M13 0a13 13 0 0 1 13 13c0 9-6 17-13 21l-3-3c3-3 5-6 5-8A13 13 0 0 1 13 0zm27 0a13 13 0 0 1 13 13c0 9-6 17-13 21l-3-3c3-3 5-6 5-8A13 13 0 0 1 40 0z"/></svg>Vozes da rede</span>
-            <blockquote>“O curso técnico impacta diretamente na sua vida — mas você tem de saber usar o que tem em mãos. Hoje, estou estudando e trabalhando na área.”</blockquote>
-            <figcaption><strong>Victor Rafael Almeida da Silva</strong>Técnico em Edificações no CEEP Dr. Rui Pereira, e hoje cursa Engenharia Civil na UFRN</figcaption>
-          </figure>
-          <figure class="voz">
-            <span class="voz-titulo"><svg viewBox="0 0 54 34" aria-hidden="true"><path fill="#e9584f" d="M13 0a13 13 0 0 1 13 13c0 9-6 17-13 21l-3-3c3-3 5-6 5-8A13 13 0 0 1 13 0zm27 0a13 13 0 0 1 13 13c0 9-6 17-13 21l-3-3c3-3 5-6 5-8A13 13 0 0 1 40 0z"/></svg>Vozes da rede</span>
-            <blockquote>“Muita coisa que a gente vê no curso prepara a gente para o mundo do trabalho. Saímos preparados para aproveitar as próximas oportunidades que conquistamos.”</blockquote>
-            <figcaption><strong>Kauã Richard Carvalho</strong>Técnico em Edificações no CEEP Dr. Rui Pereira dos Santos</figcaption>
-          </figure>
+        <h2 id="titulo-vozes" class="etiqueta pequena" style="margin-bottom: 22px">Quem passou pela EPT conta</h2>
+        <div class="carrossel carrossel-vozes" data-carrossel role="region" aria-roledescription="carrossel" aria-labelledby="titulo-vozes">
+          <div class="carrossel-trilho" tabindex="0">
+            <figure class="voz">
+              <span class="voz-titulo"><svg viewBox="0 0 54 34" aria-hidden="true"><path fill="#e9584f" d="M13 0a13 13 0 0 1 13 13c0 9-6 17-13 21l-3-3c3-3 5-6 5-8A13 13 0 0 1 13 0zm27 0a13 13 0 0 1 13 13c0 9-6 17-13 21l-3-3c3-3 5-6 5-8A13 13 0 0 1 40 0z"/></svg>Vozes da rede</span>
+              <blockquote>“O curso técnico impacta diretamente na sua vida — mas você tem de saber usar o que tem em mãos. Hoje, estou estudando e trabalhando na área.”</blockquote>
+              <figcaption><strong>Victor Rafael Almeida da Silva</strong>Técnico em Edificações pelo CEEP Dr. Rui Pereira. Hoje cursa Engenharia Civil na UFRN.</figcaption>
+            </figure>
+            <figure class="voz">
+              <span class="voz-titulo"><svg viewBox="0 0 54 34" aria-hidden="true"><path fill="#e9584f" d="M13 0a13 13 0 0 1 13 13c0 9-6 17-13 21l-3-3c3-3 5-6 5-8A13 13 0 0 1 13 0zm27 0a13 13 0 0 1 13 13c0 9-6 17-13 21l-3-3c3-3 5-6 5-8A13 13 0 0 1 40 0z"/></svg>Vozes da rede</span>
+              <blockquote>“Eu não sei quem eu seria se não fosse o CENEP. No início, eu achava que não tinha potencial, mas tinha uma rede de apoio me dizendo: ‘Você vai tentar, você vai passar’. Foi isso que me levou a passar em primeiro lugar em Jornalismo na UFRN.”</blockquote>
+              <figcaption><strong>Lorrayne Tarquino dos Santos</strong>Técnica em Informática pelo CENEP. Hoje cursa Jornalismo na UFRN.</figcaption>
+            </figure>
+            <figure class="voz">
+              <span class="voz-titulo"><svg viewBox="0 0 54 34" aria-hidden="true"><path fill="#e9584f" d="M13 0a13 13 0 0 1 13 13c0 9-6 17-13 21l-3-3c3-3 5-6 5-8A13 13 0 0 1 13 0zm27 0a13 13 0 0 1 13 13c0 9-6 17-13 21l-3-3c3-3 5-6 5-8A13 13 0 0 1 40 0z"/></svg>Vozes da rede</span>
+              <blockquote>“Fui da primeira turma do curso técnico da escola, e isso me levou a descobrir o universo das energias renováveis. Chegar à universidade sem esse contato seria assustador: o curso me preparou para buscar as oportunidades.”</blockquote>
+              <figcaption><strong>Lívia Moura</strong>Técnica em Sistemas de Energias Renováveis pela EE Walfredo Gurgel. Hoje cursa Engenharia Mecatrônica na UFRN.</figcaption>
+            </figure>
+            <figure class="voz">
+              <span class="voz-titulo"><svg viewBox="0 0 54 34" aria-hidden="true"><path fill="#e9584f" d="M13 0a13 13 0 0 1 13 13c0 9-6 17-13 21l-3-3c3-3 5-6 5-8A13 13 0 0 1 13 0zm27 0a13 13 0 0 1 13 13c0 9-6 17-13 21l-3-3c3-3 5-6 5-8A13 13 0 0 1 40 0z"/></svg>Vozes da rede</span>
+              <blockquote>“A eletiva de Desenvolvimento de Jogos foi o que me levou para onde estou hoje. Me descobri como uma pessoa muito criativa e consegui explorar essa criatividade dentro da informática. O CEEP me preparou para o que eu ia encarar.”</blockquote>
+              <figcaption><strong>Stefane Orichuela</strong>Técnica em Informática pelo CEEP Lourdinha Guerra. Formada em Tecnologia da Informação e mestranda em Engenharia de Software na UFRN.</figcaption>
+            </figure>
+            <figure class="voz">
+              <span class="voz-titulo"><svg viewBox="0 0 54 34" aria-hidden="true"><path fill="#e9584f" d="M13 0a13 13 0 0 1 13 13c0 9-6 17-13 21l-3-3c3-3 5-6 5-8A13 13 0 0 1 13 0zm27 0a13 13 0 0 1 13 13c0 9-6 17-13 21l-3-3c3-3 5-6 5-8A13 13 0 0 1 40 0z"/></svg>Vozes da rede</span>
+              <blockquote>“Muita coisa que a gente vê no curso prepara a gente para o mundo do trabalho. Saímos preparados para aproveitar as próximas oportunidades que conquistamos.”</blockquote>
+              <figcaption><strong>Kauã Richard Carvalho</strong>Técnico em Edificações pelo CEEP Dr. Rui Pereira dos Santos.</figcaption>
+            </figure>
+            <figure class="voz">
+              <span class="voz-titulo"><svg viewBox="0 0 54 34" aria-hidden="true"><path fill="#e9584f" d="M13 0a13 13 0 0 1 13 13c0 9-6 17-13 21l-3-3c3-3 5-6 5-8A13 13 0 0 1 13 0zm27 0a13 13 0 0 1 13 13c0 9-6 17-13 21l-3-3c3-3 5-6 5-8A13 13 0 0 1 40 0z"/></svg>Vozes da rede</span>
+              <blockquote>“No TCC, a gente construiu um coletor solar e botou a mão na massa, fez os testes, anotou os resultados. Eu me sentia uma jovem cientista. Mas foi numa aula de eletrônica que percebi que era aquilo que eu queria para a minha vida.”</blockquote>
+              <figcaption><strong>Rebeca de Andrade Alves</strong>Técnica em Sistemas de Energias Renováveis pela EE Walfredo Gurgel. Hoje estuda Engenharia de Energia no IFRN.</figcaption>
+            </figure>
+          </div>
+          <div class="carrossel-controles">
+            <button class="carrossel-seta" type="button" data-dir="-1" aria-label="Depoimentos anteriores"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+            <span class="carrossel-conta" aria-live="polite"></span>
+            <button class="carrossel-seta" type="button" data-dir="1" aria-label="Próximos depoimentos"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+          </div>
         </div>
+        <p class="vozes-mais"><a class="seta" href="boas-praticas.html">Mais histórias em Boas práticas</a></p>
       </div>
     </section>
 
@@ -197,6 +222,8 @@
 
   <script src="js/contato.js?v=20261111c"></script>
   <script src="js/site.js?v=20261203"></script>
+  <script src="js/noticias.js?v=7"></script>
+  <script src="js/noticias-inicio.js?v=1"></script>
   <script src="js/animacoes.js?v=15"></script>
   <script>Site.iniciar("inicio");</script>
 </body>
