@@ -33,10 +33,75 @@ window.Site = (function () {
     return (t || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
   }
 
+  /* ------------------------------------------------------------ acessibilidade */
+  // Tamanho do texto e alto contraste. A escolha fica guardada no navegador (localStorage)
+  // e vale para todas as páginas. Os tamanhos são classes no <html> (estilo.css: fonte-menor, fonte-maior, fonte-max).
+  var TAMANHOS = ["fonte-menor", "", "fonte-maior", "fonte-max"];
+  function guardado(chave) { try { return localStorage.getItem(chave); } catch (e) { return null; } }
+  function guardar(chave, valor) { try { localStorage.setItem(chave, valor); } catch (e) {} }
+  function aplicarAcesso() {
+    var h = document.documentElement;
+    var t = parseInt(guardado("suep-fonte") || "1", 10);
+    if (!(t >= 0 && t < TAMANHOS.length)) t = 1;
+    TAMANHOS.forEach(function (c) { if (c) h.classList.remove(c); });
+    if (TAMANHOS[t]) h.classList.add(TAMANHOS[t]);
+    h.classList.toggle("alto-contraste", guardado("suep-contraste") === "1");
+    return t;
+  }
+  function barraAcesso() {
+    var barra = el("div", "barra-gov");
+    barra.innerHTML =
+      '<div class="conteiner">' +
+        '<span class="barra-gov-nome">Governo do Rio Grande do Norte · SEEC</span>' +
+        '<div class="acesso" role="group" aria-label="Acessibilidade">' +
+          '<span class="acesso-rotulo">Texto</span>' +
+          '<button type="button" data-fonte="-1" aria-label="Diminuir o texto">A−</button>' +
+          '<button type="button" data-fonte="0" aria-label="Texto no tamanho normal">A</button>' +
+          '<button type="button" data-fonte="1" aria-label="Aumentar o texto">A+</button>' +
+          '<button type="button" class="acesso-contraste" aria-pressed="false">' +
+            '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>' +
+            '<span>Contraste</span></button>' +
+        "</div>" +
+      "</div>";
+    var contraste = barra.querySelector(".acesso-contraste");
+    function marcar() { contraste.setAttribute("aria-pressed", document.documentElement.classList.contains("alto-contraste") ? "true" : "false"); }
+    barra.querySelectorAll("[data-fonte]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var t = aplicarAcesso(), passo = parseInt(b.dataset.fonte, 10);
+        t = passo === 0 ? 1 : Math.max(0, Math.min(TAMANHOS.length - 1, t + passo));
+        guardar("suep-fonte", String(t));
+        aplicarAcesso();
+      });
+    });
+    contraste.addEventListener("click", function () {
+      guardar("suep-contraste", document.documentElement.classList.contains("alto-contraste") ? "0" : "1");
+      aplicarAcesso(); marcar();
+    });
+    marcar();
+    return barra;
+  }
+
+  // VLibras: tradutor de Libras do governo federal (botão azul no canto da tela)
+  function montarVLibras() {
+    if (document.querySelector("[vw]")) return;
+    var caixa = el("div");
+    caixa.setAttribute("vw", "");
+    caixa.className = "enabled";
+    caixa.innerHTML = '<div vw-access-button class="active"></div><div vw-plugin-wrapper><div class="vw-plugin-top-wrapper"></div></div>';
+    document.body.appendChild(caixa);
+    var s = document.createElement("script");
+    s.src = "https://vlibras.gov.br/app/vlibras-plugin.js";
+    s.async = true;
+    s.onload = function () { if (window.VLibras) new window.VLibras.Widget("https://vlibras.gov.br/app"); };
+    document.body.appendChild(s);
+  }
+
   /* ------------------------------------------------------------ topo */
   function montarTopo(atual) {
     var lugar = document.getElementById("topo");
     if (!lugar) return;
+    aplicarAcesso();
+    lugar.appendChild(barraAcesso());
 
     var faixa = el("div", "faixa-cores");
     faixa.setAttribute("aria-hidden", "true");
@@ -62,7 +127,8 @@ window.Site = (function () {
           ["onde-estudar.html", "Encontre sua escola", "onde-estudar", "Busca por cidade e curso, com o mapa"],
           ["cursos.html", "Cursos técnicos", "cursos", "O que faz cada técnico e onde há oferta"],
           ["como-entrar.html", "Como entrar", "como-entrar", "Formas de oferta, matrícula e perguntas frequentes"],
-          ["programas.html", "Programas da EPT", "programas", "Pronatec, Bolsa-Formação e Mulheres Mil"]
+          ["programas.html", "Programas da EPT", "programas", "Pronatec, Bolsa-Formação e Mulheres Mil"],
+          ["duvidas.html", "Central de dúvidas", "duvidas", "Respostas para as perguntas mais comuns"]
         ] },
         { grupo: "Escola e mundo do trabalho", itens: [
           ["boas-praticas.html", "Boas práticas", "boas-praticas", "Projetos premiados e experiências das escolas"],
@@ -511,6 +577,7 @@ window.Site = (function () {
     if (!abas) return;
     docs.forEach(function (d) { d._busca = semAcento([d.titulo, d.sub, d.nota, d.tipo].join(" ")); });
 
+    var subsAbertas = null;   // null = a pessoa ainda não abriu nem fechou as subcategorias
     var atual = (location.hash || "").replace("#", "");
     if (!cats.some(function (c) { return c.id === atual; })) atual = cats[0] && cats[0].id;
 
@@ -525,7 +592,18 @@ window.Site = (function () {
       b.innerHTML = "<span></span><small></small>";
       b.querySelector("span").textContent = c.nome;
       b.querySelector("small").textContent = qtd + (qtd === 1 ? " item" : " itens");
-      b.addEventListener("click", function () { atual = c.id; busca.value = ""; history.replaceState(null, "", "#" + c.id); desenhar(); voltarAoTopo(); });
+      b.addEventListener("click", function () {
+        // categoria já aberta e com subcategorias: o clique só abre/fecha a lista (a setinha ao lado do nome)
+        var subs = abas.querySelector(".divisoria-subs");
+        if (c.id === atual && !busca.value.trim() && subs && b.classList.contains("com-subs")) {
+          subs.hidden = !subs.hidden;
+          subsAbertas = !subs.hidden;
+          b.setAttribute("aria-expanded", subs.hidden ? "false" : "true");
+          b.title = subs.hidden ? "Mostrar as subcategorias" : "Esconder as subcategorias";
+          return;
+        }
+        atual = c.id; busca.value = ""; history.replaceState(null, "", "#" + c.id); desenhar(); voltarAoTopo();
+      });
       abas.appendChild(b);
     });
 
@@ -574,6 +652,9 @@ window.Site = (function () {
     function desenhar() {
       var velhos = abas.querySelector(".divisoria-subs");
       if (velhos) velhos.remove();
+      Array.prototype.forEach.call(abas.querySelectorAll(".divisoria"), function (b) {
+        b.classList.remove("com-subs"); b.removeAttribute("aria-expanded"); b.removeAttribute("aria-controls"); b.removeAttribute("title");
+      });
       var termo = semAcento(busca.value.trim());
       var visiveis = termo
         ? docs.filter(function (d) { return termo.split(/\s+/).every(function (p) { return d._busca.indexOf(p) >= 0; }); })
@@ -610,6 +691,14 @@ window.Site = (function () {
           });
           li.appendChild(b); subs.appendChild(li);
         });
+        // setinha na própria categoria: clicar na categoria já aberta abre/fecha a lista.
+        // Categorias com muitas subcategorias começam fechadas; depois a escolha da pessoa vale até sair da página.
+        subs.id = "divisoria-subs";
+        subs.hidden = subsAbertas === null ? grupos.length > 6 : !subsAbertas;
+        ativa.classList.add("com-subs");
+        ativa.setAttribute("aria-controls", "divisoria-subs");
+        ativa.setAttribute("aria-expanded", subs.hidden ? "false" : "true");
+        ativa.title = subs.hidden ? "Mostrar as subcategorias" : "Esconder as subcategorias";
         ativa.insertAdjacentElement("afterend", subs);
       }
       grupos.forEach(function (g, i) {
@@ -656,6 +745,7 @@ window.Site = (function () {
     montarTopo(pagina);
     montarBusca();
     montarRodape();
+    if (SITE === "publico") montarVLibras();
     ligarInstagram();
     if (pagina === "lista") montarLista();
     if (pagina === "painel") montarPainel();
