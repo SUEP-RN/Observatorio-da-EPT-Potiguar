@@ -133,23 +133,63 @@
   destaque.appendChild(cartao(lista[0], true));
   lista.slice(1).forEach(function (n) { grade.appendChild(cartao(n, false)); });
 
-  // filtros por tema (só aparecem com dois temas ou mais); a fixada continua no topo
-  var temas = [];
-  lista.forEach(function (n) { if (temas.indexOf(n.tema) < 0) temas.push(n.tema); });
-  if (temas.length >= 2 && filtros) {
-    ["Todas"].concat(temas).forEach(function (tema, i) {
-      var b = el("button", "noticias-filtro", tema);
+  // ---------- barra lateral: busca + filtro por tema (os dois valem juntos) ----------
+  var busca = document.getElementById("noticias-busca");
+  var resultado = document.getElementById("noticias-resultado");
+  var vazio = document.getElementById("noticias-vazio");
+  var coluna = document.getElementById("noticias-coluna");
+  var temaAtual = "";   // "" = todas
+  // tira acentos e maiúsculas, para "selecao" achar "Seleção"
+  function normal(s) { return String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase(); }
+  var textoDe = {};
+  lista.forEach(function (n) { textoDe[n.id] = normal([n.titulo, n.resumo, n.tema, n.quando].concat(n.texto || []).join(" ")); });
+  function plural(q) { return q + (q === 1 ? " notícia" : " notícias"); }
+
+  function aplicar() {
+    var termos = normal(busca ? busca.value : "").split(/\s+/).filter(Boolean);
+    var visiveis = 0;
+    document.querySelectorAll(".noticia").forEach(function (c) {
+      var t = textoDe[c.dataset.id] || "";
+      var ok = (!temaAtual || c.dataset.tema === temaAtual) && termos.every(function (p) { return t.indexOf(p) >= 0; });
+      c.hidden = !ok;
+      if (ok) visiveis++;
+    });
+    var algumNaGrade = [].some.call(grade.querySelectorAll(".noticia"), function (c) { return !c.hidden; });
+    grade.classList.toggle("so-destaque", !algumNaGrade);
+    if (vazio) vazio.hidden = visiveis > 0;
+    if (resultado) resultado.textContent = (termos.length || temaAtual) && visiveis ? plural(visiveis) + (temaAtual ? " em " + temaAtual : "") + (termos.length ? " para “" + busca.value.trim() + "”" : "") : "";
+  }
+  // ao filtrar lá embaixo da página, volta para o começo da lista
+  function voltarAoTopo() {
+    if (coluna && coluna.getBoundingClientRect().top < 0) coluna.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  if (filtros) {
+    var temas = [];
+    lista.forEach(function (n) { if (temas.indexOf(n.tema) < 0) temas.push(n.tema); });
+    temas.sort(function (a, b) { return a.localeCompare(b, "pt"); });
+    var cores = ["0", "1", "2"];   // coral, amarelo, verde (as mesmas das divisórias dos documentos)
+    [""].concat(temas).forEach(function (tema, i) {
+      var qtd = tema ? lista.filter(function (n) { return n.tema === tema; }).length : lista.length;
+      var b = el("button", "divisoria" + (i === 0 ? " ativa" : ""));
       b.type = "button";
+      b.dataset.cor = i === 0 ? "3" : cores[(i - 1) % cores.length];
+      b.dataset.icone = tema ? "tema-" + normal(tema).replace(/\s+/g, "-") : "todas";   // ícone do tema (desenhos no estilo.css)
       b.setAttribute("aria-pressed", i === 0 ? "true" : "false");
+      b.appendChild(el("span", null, tema || "Todas"));
+      b.appendChild(el("small", null, plural(qtd)));
       b.addEventListener("click", function () {
-        filtros.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
-        document.querySelectorAll(".noticia").forEach(function (c) { c.hidden = i > 0 && c.dataset.tema !== tema; });
-        var algum = [].some.call(grade.querySelectorAll(".noticia"), function (c) { return !c.hidden; });
-        grade.classList.toggle("so-destaque", !algum);
+        temaAtual = tema;
+        filtros.querySelectorAll("button").forEach(function (x) {
+          x.setAttribute("aria-pressed", x === b ? "true" : "false");
+          x.classList.toggle("ativa", x === b);
+        });
+        aplicar();
+        voltarAoTopo();
       });
       filtros.appendChild(b);
     });
-    filtros.hidden = false;
   }
+  if (busca) busca.addEventListener("input", function () { aplicar(); voltarAoTopo(); });
   peloEndereco();
 })();

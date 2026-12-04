@@ -520,6 +520,7 @@ window.Site = (function () {
       b.setAttribute("role", "tab");
       b.dataset.cat = c.id;
       b.dataset.cor = String(i % 4);
+      b.dataset.icone = c.id;   // ícone da categoria (desenhos no estilo.css)
       var qtd = docs.filter(function (d) { return d.cat === c.id; }).length;
       b.innerHTML = "<span></span><small></small>";
       b.querySelector("span").textContent = c.nome;
