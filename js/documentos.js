@@ -1348,14 +1348,14 @@ window.DOCUMENTOS = [
     {
         "cat":  "legislacao",
         "sub":  "Legislação nacional da EPT",
-        "titulo":  "Diretrizes Gerais da EPT - 2021",
+        "titulo":  "Resolução CNE/CP nº 2/2026 – Diretrizes Curriculares Nacionais da EPT",
         "nota":  "",
         "versao":  "",
         "ordem":  103,
-        "arquivo":  "docs/legislacao/diretrizes-gerais-da-ept-2021.pdf",
+        "arquivo":  "docs/legislacao/diretrizes-curriculares-nacionais-da-ept-2026.pdf",
         "tipo":  "PDF",
-        "tamanho":  179951,
-        "miniatura":  "docs/miniaturas/legislacao-diretrizes-gerais-da-ept-2021.jpg"
+        "tamanho":  327760,
+        "miniatura":  "docs/miniaturas/legislacao-diretrizes-curriculares-nacionais-da-ept-2026.jpg"
     },
     {
         "cat":  "legislacao",
@@ -1368,6 +1368,30 @@ window.DOCUMENTOS = [
         "tipo":  "PDF",
         "tamanho":  88400,
         "miniatura":  "docs/miniaturas/legislacao-criacao-do-sistec.jpg"
+    },
+    {
+        "cat":  "legislacao",
+        "sub":  "Legislação nacional da EPT",
+        "titulo":  "Portaria Inep nº 545/2026 – Sistema Nacional de Avaliação da EPT (Sinaept)",
+        "nota":  "",
+        "versao":  "",
+        "ordem":  105,
+        "arquivo":  "docs/legislacao/portaria-inep-545-2026-sinaept.pdf",
+        "tipo":  "PDF",
+        "tamanho":  445242,
+        "miniatura":  "docs/miniaturas/legislacao-portaria-inep-545-2026-sinaept.jpg"
+    },
+    {
+        "cat":  "legislacao",
+        "sub":  "Legislação nacional da EPT",
+        "titulo":  "Decreto nº 12.433/2025 – Programa Juros por Educação (Propag)",
+        "nota":  "",
+        "versao":  "",
+        "ordem":  106,
+        "arquivo":  "docs/legislacao/decreto-12-433-2025-juros-por-educacao.pdf",
+        "tipo":  "PDF",
+        "tamanho":  690609,
+        "miniatura":  "docs/miniaturas/legislacao-decreto-12-433-2025-juros-por-educacao.jpg"
     },
     {
         "cat":  "legislacao",

@@ -524,7 +524,7 @@ window.Site = (function () {
       b.innerHTML = "<span></span><small></small>";
       b.querySelector("span").textContent = c.nome;
       b.querySelector("small").textContent = qtd + (qtd === 1 ? " item" : " itens");
-      b.addEventListener("click", function () { atual = c.id; busca.value = ""; history.replaceState(null, "", "#" + c.id); desenhar(); });
+      b.addEventListener("click", function () { atual = c.id; busca.value = ""; history.replaceState(null, "", "#" + c.id); desenhar(); voltarAoTopo(); });
       abas.appendChild(b);
     });
 
@@ -571,6 +571,8 @@ window.Site = (function () {
     }
 
     function desenhar() {
+      var velhos = abas.querySelector(".divisoria-subs");
+      if (velhos) velhos.remove();
       var termo = semAcento(busca.value.trim());
       var visiveis = termo
         ? docs.filter(function (d) { return termo.split(/\s+/).every(function (p) { return d._busca.indexOf(p) >= 0; }); })
@@ -594,8 +596,24 @@ window.Site = (function () {
         if (!g) { g = { nome: chave, itens: [] }; grupos.push(g); }
         g.itens.push(d);
       });
-      grupos.forEach(function (g) {
+      // atalhos para cada grupo, embaixo da categoria aberta (só no layout com barra lateral)
+      var ativa = abas.querySelector(".divisoria.ativa");
+      if (ativa && abas.closest(".docs-lado") && grupos.length > 1) {
+        var subs = el("ul", "divisoria-subs");
+        grupos.forEach(function (g, i) {
+          var li = el("li"), b = el("button", null, g.nome);
+          b.type = "button";
+          b.addEventListener("click", function () {
+            var alvo = document.getElementById("doc-grupo-" + i);
+            if (alvo) alvo.scrollIntoView({ behavior: "smooth", block: "start" });
+          });
+          li.appendChild(b); subs.appendChild(li);
+        });
+        ativa.insertAdjacentElement("afterend", subs);
+      }
+      grupos.forEach(function (g, i) {
         var sec = el("section", "doc-grupo");
+        sec.id = "doc-grupo-" + i;
         var h = el("h2", null, g.nome);
         h.appendChild(el("small", null, g.itens.length + (g.itens.length === 1 ? " arquivo" : " arquivos")));
         sec.appendChild(h);
@@ -606,7 +624,11 @@ window.Site = (function () {
       });
     }
 
-    busca.addEventListener("input", desenhar);
+    // com a barra lateral fixa, a lista nova começa do topo mesmo que a pessoa esteja lá embaixo
+    function voltarAoTopo() {
+      if (abas.closest(".docs-lado") && pasta.getBoundingClientRect().top < 0) pasta.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    busca.addEventListener("input", function () { desenhar(); voltarAoTopo(); });
     window.addEventListener("hashchange", function () {
       var h = location.hash.replace("#", "");
       if (cats.some(function (c) { return c.id === h; })) { atual = h; busca.value = ""; desenhar(); }
