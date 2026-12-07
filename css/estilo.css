@@ -1692,3 +1692,5 @@ html.alto-contraste img { filter: contrast(1.15); }
 /* Inicial: no PC os atalhos ficam escondidos, então a seção seguinte recebe o espaço que a capa precisa
    (a caixa da capa desce sobre ela). No celular quem dá esse espaço é a própria faixa de atalhos. */
 @media (min-width: 801px) { .sobre-abertura:not(.onde-abertura) + .atalhos + section { padding-top: 96px; } }
+/* Títulos das capas inteiros em amarelo (todas as páginas) */
+.sobre-abertura h1.etiqueta, .sobre-abertura h1.etiqueta em, .docs-abertura h1.etiqueta, .docs-abertura h1.etiqueta em { color: var(--amarelo); }
