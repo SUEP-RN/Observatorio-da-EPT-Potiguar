@@ -45,6 +45,84 @@
     return art;
   }
 
+  function urlNoticia(n) {
+    var base = (location.protocol === "https:" || location.protocol === "http:") && location.hostname !== "localhost" && location.hostname !== "127.0.0.1"
+      ? location.origin + location.pathname
+      : "https://suepept.educacao.rn.gov.br/noticias.html";
+    return base + "#" + n.id;
+  }
+  function copiarTexto(texto, aoCopiar) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(texto).then(aoCopiar, function () { copiarFallback(texto, aoCopiar); });
+    } else {
+      copiarFallback(texto, aoCopiar);
+    }
+  }
+  function copiarFallback(texto, aoCopiar) {
+    var area = document.createElement("textarea");
+    area.value = texto;
+    area.setAttribute("readonly", "");
+    area.style.position = "fixed";
+    area.style.opacity = "0";
+    document.body.appendChild(area);
+    area.select();
+    try { document.execCommand("copy"); aoCopiar(); } catch (e) {}
+    document.body.removeChild(area);
+  }
+  function barraCompartilhar(n) {
+    var url = urlNoticia(n);
+    var barra = el("div", "leitor-compartilhar");
+    barra.setAttribute("role", "group");
+    barra.setAttribute("aria-label", "Compartilhar esta notícia");
+    barra.appendChild(el("span", "leitor-compartilhar-rotulo", "Compartilhar:"));
+
+    var botoes = el("div", "leitor-compartilhar-botoes");
+
+    var whats = el("a", "compartilhar-btn compartilhar-whats");
+    whats.href = "https://wa.me/?text=" + encodeURIComponent(n.titulo + " — " + url);
+    whats.target = "_blank";
+    whats.rel = "noopener";
+    whats.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.57 14.87L2 22l5.28-1.38A9.9 9.9 0 1 0 12.04 2zm0 18.1a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.13.82.84-3.05-.2-.31A8.22 8.22 0 1 1 12.04 20.1zm4.51-6.15c-.25-.12-1.46-.72-1.69-.8-.22-.08-.39-.12-.55.12-.17.25-.64.8-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47c-.17 0-.43.06-.66.31-.23.25-.86.84-.86 2.05s.88 2.38 1 2.54c.12.17 1.73 2.65 4.2 3.71.59.25 1.05.4 1.4.52.59.19 1.13.16 1.55.1.47-.07 1.46-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.23-.16-.47-.29z"/></svg><span>WhatsApp</span>';
+    botoes.appendChild(whats);
+
+    var copiar = el("button", "compartilhar-btn compartilhar-copiar");
+    copiar.type = "button";
+    var iconeLink = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>';
+    var iconeOk = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+    copiar.innerHTML = iconeLink + "<span>Copiar link</span>";
+    var aviso = el("span", "sr-only");
+    aviso.setAttribute("aria-live", "polite");
+    var timerCopia = null;
+    copiar.addEventListener("click", function () {
+      copiarTexto(url, function () {
+        copiar.classList.add("copiado");
+        copiar.innerHTML = iconeOk + "<span>Link copiado!</span>";
+        aviso.textContent = "Link da notícia copiado para a área de transferência.";
+        clearTimeout(timerCopia);
+        timerCopia = setTimeout(function () {
+          copiar.classList.remove("copiado");
+          copiar.innerHTML = iconeLink + "<span>Copiar link</span>";
+          aviso.textContent = "";
+        }, 2500);
+      });
+    });
+    botoes.appendChild(copiar);
+
+    if (navigator.share) {
+      var nativo = el("button", "compartilhar-btn compartilhar-nativo");
+      nativo.type = "button";
+      nativo.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/></svg><span>Mais opções</span>';
+      nativo.addEventListener("click", function () {
+        navigator.share({ title: n.titulo, text: n.resumo || n.titulo, url: url }).catch(function () {});
+      });
+      botoes.appendChild(nativo);
+    }
+
+    barra.appendChild(botoes);
+    barra.appendChild(aviso);
+    return barra;
+  }
+
   // ---------- leitura da notícia ----------
   var aberta = null, voltarPara = null;
   function abrir(id, deClique) {
@@ -85,6 +163,7 @@
       else f.appendChild(document.createTextNode(n.fonte));
       corpo.appendChild(f);
     }
+    corpo.appendChild(barraCompartilhar(n));
     caixa.appendChild(corpo);
     leitor.appendChild(caixa);
     leitor.setAttribute("aria-labelledby", "leitor-titulo");
