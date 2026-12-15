@@ -142,11 +142,35 @@
     corpo.appendChild(h);
     var ul = null;
     (n.texto || [n.resumo]).forEach(function (p) {
-      if (p.indexOf("• ") === 0) {
+      if (p.indexOf("## ") === 0) {
+        ul = null;
+        corpo.appendChild(el("h3", null, p.slice(3)));
+      } else if (p.indexOf("• ") === 0) {
         if (!ul) { ul = el("ul", "checagem"); corpo.appendChild(ul); }
         ul.appendChild(el("li", null, p.slice(2)));
       } else { ul = null; corpo.appendChild(el("p", null, p)); }
     });
+    if (n.fotos && n.fotos.length) {
+      var gal = el("div", "leitor-galeria");
+      gal.setAttribute("aria-label", "Galeria de fotos da notícia");
+      n.fotos.forEach(function (item) {
+        var fig = el("figure", "leitor-galeria-item");
+        var linkFoto = el("a", null);
+        linkFoto.href = item.src;
+        linkFoto.target = "_blank";
+        linkFoto.rel = "noopener";
+        linkFoto.setAttribute("aria-label", "Abrir foto em tamanho maior: " + (item.legenda || item.alt || "Foto da notícia"));
+        var gImg = el("img");
+        gImg.src = item.src;
+        gImg.alt = item.alt || "";
+        gImg.loading = "lazy";
+        linkFoto.appendChild(gImg);
+        fig.appendChild(linkFoto);
+        if (item.legenda) fig.appendChild(el("figcaption", null, item.legenda));
+        gal.appendChild(fig);
+      });
+      corpo.appendChild(gal);
+    }
     if (n.links && n.links.length) {
       var acoes = el("div", "leitor-links");
       n.links.forEach(function (l, i) {

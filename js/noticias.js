@@ -6,16 +6,76 @@
    - fixada: true deixa a notícia sempre em destaque no topo (use em uma só)
    - tema: Eventos, Avisos, Programas, Rede, Escolas...
    - titulo, resumo: o texto do cartão (resumo com 1 ou 2 frases)
-   - texto: os parágrafos da notícia completa. Linhas que começam com "• " viram lista.
-   - imagem, alt: foto em img/noticias/ ou img/fotos/ e a descrição dela
+   - texto: os parágrafos da notícia completa. Linhas que começam com "## " viram subtítulo e com "• " viram lista.
+   - imagem, alt: foto principal em img/noticias/ ou img/fotos/ e a descrição dela
+   - fotos: galeria opcional de fotos extras na leitura da notícia, como [{ src: "...", alt: "...", legenda: "..." }]
    - links: atalhos dentro da notícia, como [{ texto: "Ler o edital (PDF)", url: "..." }] (opcional)
    - fonte: de onde vieram as informações; fonteUrl: link da fonte (opcional)
    Nunca publicar número sem fonte. Nomes de estudantes: só com autorização (muitos são menores).
    Foto de jornal só com autorização: use as fotos da rede. */
 window.NOTICIAS = [
   {
-    id: "selecao-professores-ept-2026",
+    id: "tcc-cursos-concomitantes-2026",
     fixada: true,
+    data: "2026-12-15",
+    quando: "15 de dezembro de 2026",
+    tema: "Rede",
+    titulo: "Estudantes dos cursos técnicos concomitantes da rede estadual apresentam Trabalhos de Conclusão de Curso",
+    resumo: "Ofertados por meio da Bolsa-Formação EM-EPT, em parceria entre os governos estadual e federal, os cursos ampliam as oportunidades de formação técnica e profissional dos estudantes potiguares.",
+    texto: [
+      "A rede estadual de ensino do Rio Grande do Norte avança na conclusão dos cursos técnicos concomitantes ao Ensino Médio, ofertados por meio da Bolsa-Formação do Programa Nacional de Acesso ao Ensino Técnico e Emprego (Pronatec). Entre as atividades que marcam essa etapa formativa, destacam-se as apresentações dos Trabalhos de Conclusão de Curso (TCCs), nas quais os estudantes socializam os conhecimentos construídos ao longo de sua trajetória na Educação Profissional e Tecnológica (EPT).",
+      "Iniciada no segundo semestre de 2025, a oferta é resultado da parceria entre o Governo do Rio Grande do Norte, por meio da Secretaria de Estado da Educação, do Esporte e do Lazer (SEEC), e o Governo Federal, por meio do Ministério da Educação (MEC), com acompanhamento da Subcoordenadoria de Educação Profissional (SUEP).",
+      "A iniciativa contempla nove instituições de ensino, distribuídas em seis municípios potiguares, com a oferta dos cursos técnicos em Administração, Informática, Redes de Computadores e Segurança do Trabalho.",
+      "Na forma concomitante, os estudantes têm a oportunidade de realizar a formação técnica e profissional paralelamente ao Ensino Médio, ampliando suas possibilidades de inserção no mundo do trabalho, continuidade dos estudos e desenvolvimento de seus projetos de vida. Essa oferta constitui mais uma estratégia de democratização do acesso à Educação Profissional e Tecnológica pública e gratuita no Rio Grande do Norte.",
+      "Para o coordenador pedagógico da SUEP, professor doutor Kaio Cavalcante, a iniciativa representa um importante avanço na diversificação das oportunidades formativas da rede estadual.",
+      "“A parceria entre os governos estadual e federal possibilita ampliar o acesso dos nossos estudantes à formação técnica e profissional. Mais do que expandir o número de matrículas na EPT, estamos construindo oportunidades para que esses jovens se apropriem dos conhecimentos científicos e tecnológicos, compreendam criticamente o mundo do trabalho e tenham melhores condições de construir suas trajetórias acadêmicas e profissionais. As apresentações dos TCCs materializam parte desse percurso formativo”, destaca o coordenador.",
+      "## Pesquisa, ciência e tecnologia no IERN Natal",
+      "No dia 3 de outubro de 2026, os estudantes do Curso Técnico em Redes de Computadores do Instituto Estadual de Educação Profissional, Tecnologia e Inovação do Rio Grande do Norte (IERN), Unidade Natal, realizaram as defesas de seus Trabalhos de Conclusão de Curso.",
+      "Ao todo, cinco trabalhos foram apresentados por 12 estudantes, contemplando temáticas relacionadas à inteligência artificial, à segurança digital, à tecnologia 5G e à utilização das tecnologias digitais nas práticas pedagógicas.",
+      "As pesquisas abordaram o uso da inteligência artificial por professores e estudantes nos processos de ensino e aprendizagem; os conhecimentos e hábitos dos estudantes relacionados à segurança digital; a evolução, os benefícios e os desafios das redes móveis 5G; e as percepções de professores sobre a utilização das Tecnologias Digitais da Informação e Comunicação (TDIC) no contexto escolar.",
+      "As bancas avaliadoras foram compostas por professores especialistas do IERN Natal, que contribuíram com questionamentos, reflexões e sugestões para o aperfeiçoamento dos trabalhos desenvolvidos.",
+      "O professor Artur Assunção, bolsista do EM-EPT e docente do Curso Técnico em Redes de Computadores, destaca a importância dessa experiência para o desenvolvimento acadêmico e profissional dos estudantes.",
+      "“Durante esse processo, os estudantes tiveram a oportunidade de escolher problemas que despertaram seu interesse, pesquisar, comparar informações, analisar dados e, principalmente, transformar aquilo que aprenderam ao longo do curso em conhecimento produzido por eles próprios”, ressalta o professor.",
+      "Para Artur, a defesa pública dos trabalhos também contribui para o desenvolvimento da autonomia, da comunicação, do pensamento crítico e da capacidade de argumentação dos estudantes, dimensões da formação que ultrapassam o domínio dos conhecimentos específicos da área técnica.",
+      "“O TCC é, nesse sentido, não apenas um trabalho final, mas uma demonstração do quanto esses estudantes foram capazes de aprender, amadurecer e produzir ao longo de sua trajetória no IERN Natal”, complementa.",
+      "## A pesquisa como princípio pedagógico da formação profissional",
+      "Na Educação Profissional e Tecnológica, o Trabalho de Conclusão de Curso constitui uma importante experiência de articulação entre teoria e prática, possibilitando aos estudantes mobilizar os conhecimentos científicos e tecnológicos na investigação de problemas relacionados ao seu campo de formação e à realidade social.",
+      "“A pesquisa precisa ser compreendida como princípio pedagógico da Educação Profissional e Tecnológica. Quando o estudante investiga um problema, mobiliza os conhecimentos construídos ao longo do curso e apresenta os resultados de sua pesquisa, ele assume uma participação ativa no próprio processo formativo. É nessa perspectiva que defendemos uma formação técnica e profissional comprometida com a formação humana integral”, explica Kaio Cavalcante.",
+      "Ao longo de 2025 e 2026, a SUEP desenvolveu ações de formação continuada dos professores, acompanhamento do planejamento docente, orientação pedagógica às instituições de ensino e acompanhamento do desenvolvimento dos Trabalhos de Conclusão de Curso, em articulação com as equipes escolares e as Diretorias Regionais de Educação (DIRECs).",
+      "A conclusão dos cursos reafirma o compromisso do Governo do Rio Grande do Norte com a democratização do acesso à Educação Profissional e Tecnológica, a valorização da escola pública e a garantia do direito à formação técnica e profissional dos estudantes potiguares."
+    ],
+    imagem: "img/noticias/tcc-concomitante-2026-seguranca-digital.jpg",
+    alt: "Duas estudantes do Curso Técnico em Redes de Computadores do IERN Natal diante da projeção do TCC sobre Segurança Digital",
+    fotos: [
+      {
+        src: "img/noticias/tcc-concomitante-2026-ia.jpg",
+        alt: "Três estudantes apresentando Trabalho de Conclusão de Curso sobre os riscos do uso excessivo da inteligência artificial e impactos no pensamento crítico",
+        legenda: "Apresentação de TCC sobre inteligência artificial e pensamento crítico no IERN Natal."
+      },
+      {
+        src: "img/noticias/tcc-concomitante-2026-5g.jpg",
+        alt: "Estudante apresentando Trabalho de Conclusão de Curso sobre a evolução e os desafios da tecnologia 5G diante da banca",
+        legenda: "Defesa de trabalho sobre redes móveis 5G para a banca avaliadora."
+      },
+      {
+        src: "img/noticias/tcc-concomitante-2026-ata-1.jpg",
+        alt: "Estudante assinando a ata da defesa de TCC diante da projeção do trabalho sobre Segurança Digital no IERN Natal",
+        legenda: "Registro e assinatura da ata de defesa no Curso Técnico em Redes de Computadores."
+      },
+      {
+        src: "img/noticias/tcc-concomitante-2026-ata-2.jpg",
+        alt: "Estudantes assinando a documentação da defesa de TCC na sala de apresentações do IERN Natal",
+        legenda: "Encerramento da apresentação com assinatura dos documentos da banca avaliadora."
+      }
+    ],
+    links: [
+      { texto: "Conhecer os cursos técnicos", url: "cursos.html" },
+      { texto: "Encontre sua escola", url: "onde-estudar.html" }
+    ],
+    fonte: "SUEP/SEEC-RN."
+  },
+  {
+    id: "selecao-professores-ept-2026",
     data: "2026-11-25",
     quando: "25 de novembro de 2026",
     tema: "Avisos",
