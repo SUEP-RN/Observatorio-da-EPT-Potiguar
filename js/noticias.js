@@ -9,6 +9,7 @@
    - texto: os parágrafos da notícia completa. Linhas que começam com "## " viram subtítulo e com "• " viram lista.
    - imagem, alt: foto principal em img/noticias/ ou img/fotos/ e a descrição dela
    - fotos: galeria opcional de fotos extras na leitura da notícia, como [{ src: "...", alt: "...", legenda: "..." }]
+   - paginaCompartilhar: página HTML curta opcional para prévia no WhatsApp (ex.: "estudantes-ept-apresentam-tccs.html")
    - links: atalhos dentro da notícia, como [{ texto: "Ler o edital (PDF)", url: "..." }] (opcional)
    - fonte: de onde vieram as informações; fonteUrl: link da fonte (opcional)
    Nunca publicar número sem fonte. Nomes de estudantes: só com autorização (muitos são menores).
@@ -16,6 +17,7 @@
 window.NOTICIAS = [
   {
     id: "tcc-cursos-concomitantes-2026",
+    paginaCompartilhar: "estudantes-ept-apresentam-tccs.html",
     fixada: true,
     data: "2026-12-15",
     quando: "15 de dezembro de 2026",
