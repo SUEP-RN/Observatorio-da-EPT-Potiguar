@@ -48,8 +48,7 @@
   function urlNoticia(n) {
     var emProducao = (location.protocol === "https:" || location.protocol === "http:") && location.hostname !== "localhost" && location.hostname !== "127.0.0.1";
     var origem = emProducao ? location.origin + location.pathname.replace(/[^/]*$/, "") : "https://suepept.educacao.rn.gov.br/";
-    if (n.paginaCompartilhar) return origem + n.paginaCompartilhar;
-    return origem + "noticias/" + n.id + ".html";
+    return origem + "noticias/" + n.id + "/";
   }
   function copiarTexto(texto, aoCopiar) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
