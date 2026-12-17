@@ -16,6 +16,75 @@
    Foto de jornal só com autorização: use as fotos da rede. */
 window.NOTICIAS = [
   {
+    id: "tcc-bolsa-formacao-alexandria-touros-2026",
+    data: "2026-12-17",
+    quando: "17 de dezembro de 2026",
+    tema: "Rede",
+    titulo: "Educação Profissional: estudantes da Rede Estadual apresentam trabalhos de conclusão de cursos técnicos em Alexandria e Touros",
+    resumo: "Experiências desenvolvidas no âmbito da Bolsa-Formação evidenciam o protagonismo estudantil, a iniciação à pesquisa e a articulação entre a formação profissional e as demandas dos territórios potiguares.",
+    texto: [
+      "A Secretaria de Estado da Educação, do Esporte e do Lazer do Rio Grande do Norte (SEEC/RN), por meio da Subcoordenadoria de Educação Profissional (SUEP), segue acompanhando a conclusão dos cursos técnicos ofertados na forma concomitante ao Ensino Médio, no âmbito da Bolsa-Formação do Programa Nacional de Acesso ao Ensino Técnico e Emprego (Pronatec), iniciativa desenvolvida em parceria com o Governo Federal.",
+      "Entre as instituições que realizaram as apresentações dos Trabalhos de Conclusão de Curso (TCCs) estão o Instituto Estadual de Educação Profissional, Tecnologia e Inovação do Rio Grande do Norte (IERN), Unidade Alexandria, e a Escola Estadual Tabelião Júlio Maria, localizada no município de Touros. As experiências evidenciam as possibilidades formativas da Educação Profissional e Tecnológica (EPT), articulando conhecimentos científicos, tecnológicos e profissionais à realidade social dos estudantes.",
+      "## Tecnologia, inovação e inclusão no IERN Alexandria",
+      "No IERN Alexandria, os trabalhos apresentados abordaram temáticas relacionadas à inteligência artificial, ao desenvolvimento de sistemas e à criação de soluções tecnológicas para demandas educacionais e profissionais.",
+      "Entre os projetos desenvolvidos pelos estudantes, destacam-se:",
+      "• Aplicação Web Integrada à Inteligência Artificial para Adaptação de Materiais Didáticos Acessíveis;",
+      "• Desenvolvimento de uma Plataforma de Gestão de Biblioteca para o IERN – Alexandria/RN;",
+      "• Trampo Fácil — Plataforma de Conexão entre Clientes e Prestadores de Serviços.",
+      "Os trabalhos foram orientados pelo professor Thiago da Costa Moreira, com a coorientação dos professores Suely de Oliveira Sousa, Flávio Soares da Silva e Francisco Hélio da Silva. As bancas examinadoras contaram também com a participação das professoras Rayanna Campos Ferreira e Ana Paula Santos de Souza.",
+      "As produções demonstram como a formação técnica pode contribuir para o desenvolvimento de soluções voltadas à acessibilidade, à gestão de instituições educacionais e às demandas do mundo do trabalho, mobilizando os conhecimentos construídos ao longo do percurso formativo.",
+      "## Formação profissional e desenvolvimento territorial em Touros",
+      "Na Escola Estadual Tabelião Júlio Maria, as defesas dos TCCs do Curso Técnico em Administração representam um marco histórico para o município de Touros, com a conclusão da primeira turma de um curso técnico ofertado pela rede pública de ensino no município.",
+      "Ao longo de três semestres de formação, os estudantes desenvolveram pesquisas relacionadas à administração, ao empreendedorismo, à logística, à gestão da alimentação escolar, ao comércio local e à organização do tempo.",
+      "Os trabalhos tiveram como referência a realidade social e econômica do território, aproximando os conhecimentos desenvolvidos no curso das demandas da comunidade. Essa perspectiva possibilitou aos estudantes investigar problemas concretos e refletir sobre as contribuições da formação profissional para o desenvolvimento local.",
+      "As bancas examinadoras contaram com a participação de profissionais da SUEP, da 5ª Diretoria Regional de Educação e Cultura (DIREC) e da própria instituição escolar, fortalecendo a integração entre as equipes pedagógicas da Rede Estadual de Ensino.",
+      "## A Bolsa-Formação e o fortalecimento da Educação Profissional no RN",
+      "A oferta dos cursos técnicos concomitantes integra as estratégias de ampliação do acesso à Educação Profissional e Tecnológica na Rede Estadual de Ensino do Rio Grande do Norte, possibilitando aos estudantes cursarem o Ensino Médio articulado à formação técnica e profissional.",
+      "Para o professor João Inácio, coordenador da Bolsa-Formação na SEEC/RN:",
+      "“A Bolsa-Formação constitui uma importante estratégia de fortalecimento da Educação Profissional e Tecnológica na Rede Estadual de Ensino do Rio Grande do Norte. Por meio do EM-EPT, ampliamos as oportunidades de formação técnica para os nossos estudantes, enquanto o Programa Mulheres Mil contribui para a inclusão socioprodutiva, a qualificação profissional e a autonomia das mulheres. São iniciativas que reafirmam o compromisso da SEEC com a democratização do acesso à formação profissional, considerando as especificidades dos sujeitos e dos diferentes territórios potiguares.”",
+      "As experiências desenvolvidas em Alexandria e Touros reafirmam a importância da continuidade das políticas públicas de Educação Profissional e Tecnológica, na perspectiva da formação humana integral, da democratização do conhecimento e da ampliação das oportunidades educacionais e profissionais dos estudantes da rede pública."
+    ],
+    imagem: "img/noticias/tcc-alexandria-touros-2026-touros-feira.jpg",
+    alt: "Três estudantes uniformizados apresentando pesquisa sobre comércio local e logística na EE Tabelião Júlio Maria, em Touros",
+    fotos: [
+      {
+        src: "img/noticias/tcc-alexandria-touros-2026-capa.jpg",
+        alt: "Estudantes, docentes e equipe pedagógica celebrando a defesa dos Trabalhos de Conclusão de Curso da primeira turma técnica da EE Tabelião Júlio Maria, em Touros",
+        legenda: "Primeira turma de curso técnico da rede pública em Touros com a equipe pedagógica da EE Tabelião Júlio Maria."
+      },
+      {
+        src: "img/noticias/tcc-alexandria-touros-2026-touros-empreender.jpg",
+        alt: "Duas estudantes da EE Tabelião Júlio Maria, em Touros, apresentando TCC sobre empreendedorismo na juventude",
+        legenda: "Defesa de TCC do Curso Técnico em Administração na EE Tabelião Júlio Maria, em Touros."
+      },
+      {
+        src: "img/noticias/tcc-alexandria-touros-2026-alexandria-equipe.jpg",
+        alt: "Estudantes e docentes da banca avaliadora no IERN Alexandria diante da projeção do TCC com inteligência artificial",
+        legenda: "Estudantes e banca avaliadora após defesa de TCC no IERN Alexandria."
+      },
+      {
+        src: "img/noticias/tcc-alexandria-touros-2026-alexandria-defesa.jpg",
+        alt: "Três estudantes apresentando Trabalho de Conclusão de Curso diante da projeção na sala do IERN Alexandria",
+        legenda: "Apresentação de projeto tecnológico desenvolvido por estudantes do IERN Alexandria."
+      },
+      {
+        src: "img/noticias/tcc-alexandria-touros-2026-alexandria-banca.jpg",
+        alt: "Professores da banca examinadora acompanhando e avaliando as apresentações de TCC no IERN Alexandria",
+        legenda: "Banca examinadora durante as defesas de TCC no IERN Alexandria."
+      },
+      {
+        src: "img/noticias/tcc-alexandria-touros-2026-alexandria-trampo-facil.jpg",
+        alt: "Estudante e professores da banca diante da projeção do projeto Trampo Fácil no IERN Alexandria",
+        legenda: "Apresentação da plataforma Trampo Fácil no IERN Alexandria."
+      }
+    ],
+    links: [
+      { texto: "Conhecer os cursos técnicos", url: "cursos.html" },
+      { texto: "Encontre sua escola", url: "onde-estudar.html" }
+    ],
+    fonte: "SUEP/SEEC-RN."
+  },
+  {
     id: "tcc-cursos-concomitantes-2026",
     paginaCompartilhar: "estudantes-ept-apresentam-tccs.html",
     fixada: true,
