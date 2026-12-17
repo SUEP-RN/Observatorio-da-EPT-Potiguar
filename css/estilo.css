@@ -1440,6 +1440,7 @@ html.leitor-aberto { overflow: hidden; }
 .leitor-corpo h2 { font: 700 clamp(1.5rem, 3vw, 2.1rem)/1.2 var(--titulo); color: var(--indigo); margin: 12px 0 18px; }
 .leitor-corpo h3 { font: 700 clamp(1.15rem, 2.2vw, 1.4rem)/1.3 var(--titulo); color: var(--indigo); margin: 26px 0 12px; }
 .leitor-corpo > p { line-height: 1.7; margin: 0 0 14px; max-width: 70ch; }
+.leitor-corpo > p:not(.noticia-meta):not(.fonte), .leitor-corpo .checagem li { text-align: justify; hyphens: auto; }
 .leitor-corpo .checagem { margin: 4px 0 18px; }
 .leitor-corpo .checagem li { line-height: 1.6; }
 .leitor-galeria { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 24px 0 8px; }
