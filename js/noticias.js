@@ -87,7 +87,6 @@ window.NOTICIAS = [
   {
     id: "tcc-cursos-concomitantes-2026",
     paginaCompartilhar: "estudantes-ept-apresentam-tccs.html",
-    fixada: true,
     data: "2026-12-15",
     quando: "15 de dezembro de 2026",
     tema: "Rede",
