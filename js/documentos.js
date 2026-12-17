@@ -1684,6 +1684,18 @@ window.DOCUMENTOS = [
     {
         "cat":  "orientadores",
         "sub":  "Projeto político-pedagógico (PPPI)",
+        "titulo":  "PPPI da Educação Profissional e Tecnológica da Rede Estadual do RN",
+        "nota":  "Atualização em 2026",
+        "versao":  "",
+        "ordem":  2,
+        "arquivo":  "docs/orientadores/pppi-da-educacao-profissional-e-tecnologica-da-rede-estadual-do-rn.pdf",
+        "tipo":  "PDF",
+        "tamanho":  1563102,
+        "miniatura":  "docs/miniaturas/orientadores-pppi-da-educacao-profissional-e-tecnologica-da-rede-estadual-do-rn.jpg"
+    },
+    {
+        "cat":  "orientadores",
+        "sub":  "Projeto político-pedagógico (PPPI)",
         "titulo":  "Modelo-guia de PPP para a instituição educacional",
         "nota":  "",
         "versao":  "",
@@ -1692,18 +1704,6 @@ window.DOCUMENTOS = [
         "tipo":  "DOCX",
         "tamanho":  1744318,
         "miniatura":  "docs/miniaturas/orientadores-modelo-guia-de-ppp-para-a-instituicao-educacional.jpg"
-    },
-    {
-        "cat":  "orientadores",
-        "sub":  "Projeto político-pedagógico (PPPI)",
-        "titulo":  "PPPI da Educação Profissional e Tecnológica da Rede Estadual do RN",
-        "nota":  "",
-        "versao":  "",
-        "ordem":  2,
-        "arquivo":  "docs/orientadores/pppi-da-educacao-profissional-e-tecnologica-da-rede-estadual-do-rn.pdf",
-        "tipo":  "PDF",
-        "tamanho":  743700,
-        "miniatura":  "docs/miniaturas/orientadores-pppi-da-educacao-profissional-e-tecnologica-da-rede-estadual-do-rn.jpg"
     },
     {
         "cat":  "orientadores",
