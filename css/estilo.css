@@ -1654,12 +1654,163 @@ html.leitor-aberto { overflow: hidden; }
   .barra-gov-nome { display: none; }
   .barra-gov .conteiner { justify-content: flex-end; }
 }
-/* Alto contraste: texto preto puro, fundos brancos, bordas e links bem marcados */
-html.alto-contraste { --tinta: #000; --suave: #000; --papel: #fff; --cinza-claro: #000; --indigo: #000040; --sombra: 0 0 0 2px #000; }
-html.alto-contraste body { background: #fff; }
-html.alto-contraste main a:not(.botao):not(.noticia-titulo) { text-decoration: underline; text-underline-offset: 3px; }
-html.alto-contraste .botao, html.alto-contraste .divisoria, html.alto-contraste .compartilhar-btn, html.alto-contraste input { outline: 2px solid #000; outline-offset: 0; }
-html.alto-contraste img { filter: contrast(1.15); }
+/* Alto contraste padrão eMAG (governo federal): fundo preto, texto branco, links e controles em amarelo (#ff0) */
+html.alto-contraste {
+  --tinta: #ffffff;
+  --suave: #ffffff;
+  --papel: #000000;
+  --branco: #000000;
+  --cinza-claro: #ffffff;
+  --indigo: #ffff00;
+  --indigo-fundo: #000000;
+  --azul: #000000;
+  --azul-escuro: #000000;
+  --amarelo: #ffff00;
+  --amarelo-claro: #141414;
+  --lima: #ffff00;
+  --lima-claro: #000000;
+  --coral: #ffff00;
+  --ceu: #ffff00;
+  --sombra: 0 0 0 2px #ffffff;
+}
+html.alto-contraste body,
+html.alto-contraste main,
+html.alto-contraste header,
+html.alto-contraste .barra-gov,
+html.alto-contraste .secao,
+html.alto-contraste .secao.cinza,
+html.alto-contraste .sobre-abertura,
+html.alto-contraste .acontece,
+html.alto-contraste .vozes,
+html.alto-contraste .chamada,
+html.alto-contraste .promo,
+html.alto-contraste .convite,
+html.alto-contraste .rodape,
+html.alto-contraste .submenu,
+html.alto-contraste .busca-caixa,
+html.alto-contraste .leitor-caixa,
+html.alto-contraste .formas-faixa,
+html.alto-contraste .atalhos {
+  background: #000000 !important;
+  color: #ffffff !important;
+}
+html.alto-contraste .sobre-abertura,
+html.alto-contraste .secao,
+html.alto-contraste .acontece,
+html.alto-contraste .vozes,
+html.alto-contraste .chamada,
+html.alto-contraste header,
+html.alto-contraste .barra-gov,
+html.alto-contraste .rodape {
+  border-bottom: 2px solid #ffffff;
+}
+html.alto-contraste .ondas,
+html.alto-contraste .rodape-ondas,
+html.alto-contraste .bolha,
+html.alto-contraste .bolha-coral,
+html.alto-contraste .bolha-lima,
+html.alto-contraste .faixa-cores {
+  display: none !important;
+}
+html.alto-contraste h1,
+html.alto-contraste h2,
+html.alto-contraste h3,
+html.alto-contraste h1 em,
+html.alto-contraste h2 em,
+html.alto-contraste .etiqueta,
+html.alto-contraste .sobretitulo {
+  color: #ffff00 !important;
+  background: transparent !important;
+}
+html.alto-contraste .sobre-abertura .conteiner > div:first-child {
+  background: #000000 !important;
+  border: 2px solid #ffffff !important;
+}
+html.alto-contraste .etiqueta {
+  border: 0;
+  padding-left: 0;
+  padding-right: 0;
+}
+html.alto-contraste a {
+  color: #ffff00 !important;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+html.alto-contraste .botao,
+html.alto-contraste .divisoria,
+html.alto-contraste .compartilhar-btn,
+html.alto-contraste .carrossel-seta,
+html.alto-contraste .leitor-fechar,
+html.alto-contraste .acesso button,
+html.alto-contraste .atalhos a,
+html.alto-contraste button {
+  background: #000000 !important;
+  color: #ffff00 !important;
+  border: 2px solid #ffff00 !important;
+  outline: none;
+  text-decoration: none !important;
+}
+html.alto-contraste .botao:hover,
+html.alto-contraste .divisoria:hover,
+html.alto-contraste .divisoria.ativa,
+html.alto-contraste .compartilhar-btn:hover,
+html.alto-contraste .carrossel-seta:hover,
+html.alto-contraste .leitor-fechar:hover,
+html.alto-contraste .acesso button:hover,
+html.alto-contraste .acesso button[aria-pressed="true"],
+html.alto-contraste .atalhos a:hover {
+  background: #ffff00 !important;
+  color: #000000 !important;
+}
+html.alto-contraste .divisoria small,
+html.alto-contraste .divisoria.ativa small {
+  color: inherit !important;
+}
+html.alto-contraste input,
+html.alto-contraste select,
+html.alto-contraste textarea {
+  background: #000000 !important;
+  color: #ffffff !important;
+  border: 2px solid #ffffff !important;
+  outline: none;
+}
+html.alto-contraste input::placeholder,
+html.alto-contraste textarea::placeholder {
+  color: #cccccc !important;
+}
+html.alto-contraste .noticia,
+html.alto-contraste .voz,
+html.alto-contraste .forma-cartao,
+html.alto-contraste .doc-item,
+html.alto-contraste .leitor-galeria-item,
+html.alto-contraste .promo,
+html.alto-contraste .convite,
+html.alto-contraste details {
+  background: #000000 !important;
+  color: #ffffff !important;
+  border: 2px solid #ffffff !important;
+  box-shadow: none !important;
+}
+html.alto-contraste .noticia-tema,
+html.alto-contraste .noticia-fixada,
+html.alto-contraste .formas-publico {
+  background: #000000 !important;
+  color: #ffff00 !important;
+  border: 1.5px solid #ffff00 !important;
+}
+html.alto-contraste .marca img,
+html.alto-contraste .rodape-logos img {
+  background: #ffffff;
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+html.alto-contraste img {
+  filter: contrast(1.1);
+}
+html.alto-contraste :focus-visible {
+  outline: 3px solid #ffff00 !important;
+  outline-offset: 3px !important;
+}
 
 
 /* =====================================================================
