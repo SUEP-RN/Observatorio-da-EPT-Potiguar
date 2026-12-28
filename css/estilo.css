@@ -1793,10 +1793,38 @@ html.alto-contraste details {
 }
 html.alto-contraste .noticia-tema,
 html.alto-contraste .noticia-fixada,
-html.alto-contraste .formas-publico {
+html.alto-contraste .formas-publico,
+html.alto-contraste .mm-chips li,
+html.alto-contraste .mapa-info {
   background: #000000 !important;
   color: #ffff00 !important;
   border: 1.5px solid #ffff00 !important;
+}
+html.alto-contraste .formacao::before,
+html.alto-contraste .linha-passos > li::before,
+html.alto-contraste .oque-passos > li::before,
+html.alto-contraste .mm-passos li::before,
+html.alto-contraste .ciclo li::before,
+html.alto-contraste .caixa li::before,
+html.alto-contraste .movimento .num,
+html.alto-contraste .mm-linha span,
+html.alto-contraste .pilula b,
+html.alto-contraste .selo,
+html.alto-contraste .pular {
+  background: #ffff00 !important;
+  color: #000000 !important;
+  border: 2px solid #ffff00 !important;
+}
+html.alto-contraste .destaque-numero,
+html.alto-contraste .tipos-estagio article,
+html.alto-contraste .acoes-programa,
+html.alto-contraste .mulheres-mil,
+html.alto-contraste .gov-centro,
+html.alto-contraste .pesquisa,
+html.alto-contraste .formacao {
+  background: #000000 !important;
+  color: #ffffff !important;
+  border: 2px solid #ffffff !important;
 }
 html.alto-contraste .marca img,
 html.alto-contraste .rodape-logos img {

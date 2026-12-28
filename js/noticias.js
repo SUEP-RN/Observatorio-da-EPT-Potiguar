@@ -16,6 +16,66 @@
    Foto de jornal só com autorização: use as fotos da rede. */
 window.NOTICIAS = [
   {
+    id: "formaturas-cursos-tecnicos-concomitantes-2026",
+    data: "2026-12-28",
+    quando: "28 de dezembro de 2026",
+    tema: "Rede",
+    titulo: "Educação Profissional: estudantes da rede estadual concluem cursos técnicos e iniciam novos caminhos",
+    resumo: "Formaturas dos cursos técnicos concomitantes ofertados pela Bolsa-Formação EM-EPT celebram conquistas dos estudantes e ampliam as perspectivas de continuidade dos estudos e de inserção no mundo do trabalho.",
+    texto: [
+      "“Hoje encerramos uma etapa importante, mas não uma história. O diploma que recebemos simboliza uma conquista, mas também representa o início de novas possibilidades. Há outros caminhos a percorrer, novos desafios a enfrentar e muitos sonhos a realizar.”",
+      "As palavras de Maria da Glória da Costa Oliveira, concluinte do Curso Técnico em Informática do Instituto Estadual de Educação Profissional, Tecnologia e Inovação do Rio Grande do Norte (IERN), Campus Maria do Carmo Ferreira, em Jardim de Piranhas, expressam o significado da conclusão dos cursos técnicos concomitantes ao Ensino Médio ofertados pela rede estadual de ensino no âmbito da Bolsa-Formação EM-EPT.",
+      "Desenvolvida em parceria entre os governos estadual e federal, por meio do Programa Nacional de Acesso ao Ensino Técnico e Emprego (Pronatec), a iniciativa contemplou nove instituições de ensino, distribuídas em seis municípios potiguares, com a oferta de cursos técnicos em Administração, Informática, Redes de Computadores e Segurança do Trabalho.",
+      "Neste encerramento do ano letivo de 2026, as cerimônias de formatura celebram a trajetória dos estudantes que conciliaram a formação escolar com a formação técnica e profissional. Entre as instituições que vivenciam esse momento estão o IERN Natal, o IERN Jardim de Piranhas, a Escola Estadual Myriam Coeli, em Natal, e a Escola Estadual Tabelião Júlio Maria, em Touros.",
+      "A vice-diretora do IERN Maria do Carmo Ferreira, Janille Fernandes de Araújo, destaca o significado desse momento para a comunidade escolar:",
+      "“Como gestora, é uma emoção imensa fazer parte dessa conquista! Ver a turma concomitante do Curso Técnico em Informática concluir essa etapa é motivo de orgulho e gratidão. Mais do que acompanhar uma formação, é ter a alegria de contribuir para a realização de sonhos e para a construção de novos caminhos por meio da educação. Cada conquista dos nossos estudantes também representa uma conquista da nossa gestão!”",
+      "Ao longo do percurso formativo, os estudantes participaram de aulas teóricas e práticas, visitas técnicas e atividades de pesquisa, culminando no desenvolvimento e na apresentação dos Trabalhos de Conclusão de Curso (TCCs).",
+      "Para Karla Pinheiro, assessora pedagógica da Subcoordenadoria de Educação Profissional (SUEP), a conclusão dos cursos evidencia, sobretudo, o compromisso dos estudantes com a própria formação.",
+      "“A jornada dos estudantes do ensino concomitante exigiu dedicação, perseverança e compromisso, especialmente diante do desafio de conciliar o Ensino Médio e a educação profissional em uma rotina de 11 tempos de aula. A conclusão dessa etapa representa uma importante conquista, que amplia horizontes, fortalece perspectivas profissionais e abre novos caminhos para a continuidade dos estudos e a realização de projetos de vida.”",
+      "A oferta da Educação Profissional e Tecnológica nos diferentes territórios do Rio Grande do Norte possibilita que os jovens tenham acesso à formação técnica pública e gratuita em seus próprios municípios, contribuindo para a democratização das oportunidades educacionais e para o desenvolvimento social e econômico local.",
+      "Mais do que o encerramento de um ciclo escolar, as formaturas reafirmam o papel da educação pública na construção de novas possibilidades de vida, na valorização das juventudes potiguares e no fortalecimento dos territórios onde esses estudantes vivem, estudam e constroem suas trajetórias."
+    ],
+    imagem: "img/noticias/formaturas-ept-2026-capa.jpg",
+    alt: "Turma de formandos do curso técnico da Escola Estadual Myriam Coeli, em Natal, exibindo seus certificados na cerimônia de conclusão",
+    fotos: [
+      {
+        src: "img/noticias/formaturas-ept-2026-jardim-piranhas-mesa.jpg",
+        alt: "Mesa solene da colação de grau do Curso Técnico em Informática no IERN Jardim de Piranhas, diante do letreiro luminoso IERN",
+        legenda: "Colação de grau do Curso Técnico em Informática no IERN Campus Maria do Carmo Ferreira, em Jardim de Piranhas."
+      },
+      {
+        src: "img/noticias/formaturas-ept-2026-jardim-piranhas-turma.jpg",
+        alt: "Formandos de beca segurando seus certificados no palco da colação de grau do IERN Jardim de Piranhas",
+        legenda: "Concluintes do Curso Técnico em Informática do IERN Jardim de Piranhas com seus certificados."
+      },
+      {
+        src: "img/noticias/formaturas-ept-2026-iern-natal-grupo.jpg",
+        alt: "Formandos de beca azul, docentes e equipe gestora reunidos na cerimônia de colação de grau do IERN Natal",
+        legenda: "Formandos, docentes e equipe gestora na cerimônia de formatura do IERN Natal."
+      },
+      {
+        src: "img/noticias/formaturas-ept-2026-iern-natal-cerimonia.jpg",
+        alt: "Visão geral das turmas de formandos de beca e familiares durante a solenidade na quadra do IERN Natal",
+        legenda: "Turmas concluintes e familiares celebrando a formatura no IERN Natal."
+      },
+      {
+        src: "img/noticias/formaturas-ept-2026-myriam-certificado.jpg",
+        alt: "Estudante concluinte sorrindo com o certificado em mãos durante a formatura da Escola Estadual Myriam Coeli",
+        legenda: "Entrega de certificados aos concluintes do curso técnico na EE Myriam Coeli, em Natal."
+      },
+      {
+        src: "img/noticias/formaturas-ept-2026-myriam-mesa.jpg",
+        alt: "Mesa de honra e pronunciamento durante a solenidade de formatura da Escola Estadual Myriam Coeli",
+        legenda: "Mesa solene na cerimônia de conclusão da turma técnica na EE Myriam Coeli."
+      }
+    ],
+    links: [
+      { texto: "Conhecer os cursos técnicos", url: "cursos.html" },
+      { texto: "Encontre sua escola", url: "onde-estudar.html" }
+    ],
+    fonte: "SUEP/SEEC-RN."
+  },
+  {
     id: "tcc-bolsa-formacao-alexandria-touros-2026",
     data: "2026-12-17",
     quando: "17 de dezembro de 2026",
