@@ -16,6 +16,29 @@
    Foto de jornal só com autorização: use as fotos da rede. */
 window.NOTICIAS = [
   {
+    id: "resultado-final-selecao-professores-ept-2026",
+    data: "2026-12-30",
+    quando: "30 de dezembro de 2026",
+    tema: "Avisos",
+    titulo: "SEEC/RN divulga resultado final do processo seletivo para cadastro de reserva de professores da Educação Profissional",
+    resumo: "Publicação no Diário Oficial do Estado nº 16.307 traz o resultado final e a homologação do Edital nº 03/2026, organizado por curso técnico e DIREC.",
+    texto: [
+      "A Secretaria de Estado da Educação, do Esporte e do Lazer do Rio Grande do Norte (SEEC/RN) publicou, nesta quarta-feira (30), no Diário Oficial do Estado (DOE), o resultado final e a homologação do Processo Seletivo Simplificado regido pelo Edital nº 03/2026, destinado à formação de cadastro de reserva para contratação temporária de professores da Educação Profissional da Rede Estadual de Ensino.",
+      "A classificação dos candidatos está organizada por curso técnico e Diretoria Regional de Educação (DIREC), considerando os critérios de titulação acadêmica e experiência docente estabelecidos no edital.",
+      "É importante destacar que o processo seletivo destina-se exclusivamente à formação de cadastro de reserva. A classificação não garante a contratação imediata dos candidatos. Eventuais convocações ocorrerão de acordo com as necessidades temporárias da Rede Estadual de Ensino, a disponibilidade orçamentária e financeira, a ordem de classificação e as disposições legais vigentes.",
+      "O processo seletivo terá validade de um ano, contado a partir da publicação de sua homologação, podendo ser prorrogado uma única vez por igual período.",
+      "A Subcoordenadoria de Educação Profissional (SUEP) orienta os candidatos a acompanharem as futuras publicações no Diário Oficial do Estado e no portal do SIGEduc.",
+      "Confira o resultado final no Diário Oficial do Estado nº 16.307, de 30 de dezembro de 2026, disponível em anexo abaixo, e acesse também o Portal SIGEduc."
+    ],
+    imagem: "img/noticias/resultado-selecao-professores-ept-2026.jpg",
+    alt: "Professora da Educação Profissional da rede estadual do RN em laboratório de informática de IERN, com estudantes ao fundo",
+    links: [
+      { texto: "Baixar resultado final — DOE nº 16.307 (PDF)", url: "docs/editais/resultado-final-edital-03-2026-doe-16307.pdf" },
+      { texto: "Acessar Portal SIGEduc", url: "https://sigeduc.rn.gov.br" }
+    ],
+    fonte: "Diário Oficial do Estado do RN nº 16.307, de 30 de dezembro de 2026 (SEEC/RN)."
+  },
+  {
     id: "formaturas-cursos-tecnicos-concomitantes-2026",
     data: "2026-12-28",
     quando: "28 de dezembro de 2026",
