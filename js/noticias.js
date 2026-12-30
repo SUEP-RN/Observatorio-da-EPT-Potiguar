@@ -16,6 +16,29 @@
    Foto de jornal só com autorização: use as fotos da rede. */
 window.NOTICIAS = [
   {
+    id: "seec-parcela-extra-paguetec-equivalente-2026",
+    data: "2026-12-30",
+    quando: "30 de dezembro de 2026",
+    tema: "Programas",
+    titulo: "SEEC/RN garante parcela extra do PAGUETEC Equivalente para escolas de Educação Profissional",
+    resumo: "Recursos provenientes do Programa Juros por Educação serão destinados ao fortalecimento das atividades práticas e à manutenção dos laboratórios dos cursos técnicos.",
+    texto: [
+      "A Secretaria de Estado da Educação, do Esporte e do Lazer (SEEC), por meio da Subcoordenadoria de Educação Profissional (SUEP), realizou o repasse de uma parcela adicional de recursos financeiros do PAGUETEC Equivalente às escolas da Rede Estadual de Ensino que ofertam cursos técnicos de nível médio.",
+      "Os recursos são provenientes do Programa Juros por Educação, no âmbito da adesão do Rio Grande do Norte ao Programa de Pleno Pagamento de Dívidas dos Estados (PROPAG), que prevê investimentos na expansão, no fortalecimento e na melhoria da qualidade da Educação Profissional e Tecnológica (EPT).",
+      "O repasse direto às unidades escolares fortalece a autonomia da gestão escolar, proporcionando maior agilidade no atendimento às especificidades dos cursos técnicos e às demandas pedagógicas da Educação Profissional.",
+      "Os recursos são destinados exclusivamente a despesas de custeio, contemplando a aquisição de insumos e materiais para atividades práticas e serviços de manutenção dos laboratórios dos cursos técnicos. As unidades escolares terão o prazo de 45 dias corridos para execução dos recursos.",
+      "A aplicação dos recursos e a prestação de contas deverão observar as disposições da Resolução e da Cartilha do PAGUETEC Equivalente.",
+      "A iniciativa integra as ações da SEEC/SUEP voltadas ao fortalecimento da Educação Profissional e à melhoria das condições de ensino e aprendizagem dos estudantes da Rede Estadual de Ensino."
+    ],
+    imagem: "img/noticias/paguetec-equivalente-parcela-extra-2026.jpg",
+    alt: "Estudantes do curso técnico em Química de IERN realizando experimento prático em bancada de laboratório",
+    links: [
+      { texto: "Conhecer os cursos técnicos", url: "cursos.html" },
+      { texto: "Acessar documentos orientadores", url: "documentos.html" }
+    ],
+    fonte: "SUEP/SEEC-RN."
+  },
+  {
     id: "resultado-final-selecao-professores-ept-2026",
     data: "2026-12-30",
     quando: "30 de dezembro de 2026",
